@@ -1,0 +1,56 @@
+# Local, self-contained: its own Postgres, never the homelab one.
+#
+#   docker compose -f docker-compose.dev.yml up -d --build
+#   open http://localhost:8787
+#
+# Or run only Postgres and the runner here, and the app with `npm run dev:api` / `dev:web`:
+#
+#   docker compose -f docker-compose.dev.yml up -d postgres doodle-runner
+
+name: doodle-dev
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: doodle
+      POSTGRES_PASSWORD: doodle
+      POSTGRES_DB: doodle
+    ports: ['127.0.0.1:5433:5432']
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'doodle']
+      interval: 2s
+      retries: 30
+
+  doodle:
+    build: .
+    environment:
+      DATABASE_URL: postgres://doodle:doodle@postgres:5432/doodle
+      AUTH_MODE: none
+      RUNNER_URL: http://doodle-runner:8788
+      RUNNER_TOKEN: dev-runner-token
+    ports: ['127.0.0.1:8787:8787']
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  doodle-runner:
+    build:
+      context: .
+      dockerfile: apps/runner/Dockerfile
+    init: true
+    read_only: true
+    environment:
+      RUNNER_TOKEN: dev-runner-token
+    tmpfs: ['/tmp:size=768m,mode=1777,exec']
+    volumes: [runner-cache:/cache]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 2g
+    pids_limit: 512
+    ports: ['127.0.0.1:8788:8788']
+
+volumes:
+  pg:
+  runner-cache:

@@ -1,0 +1,5 @@
+groups:
+  - name: Design
+    items:
+      - { id: one, text: First point, why: Because, theme: caching }
+      - { id: two, text: Second point, why: Because }

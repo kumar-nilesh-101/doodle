@@ -1,0 +1,47 @@
+groups:
+  - name: Clarifying
+    items:
+      - id: fit-rules
+        text: Confirmed which vehicle fits which spot, and the allocation order
+        why: The tie-breaking order (size, then level, then spot number) is the whole spec of park; guessing it wastes the interview.
+        theme: requirements
+      - id: edge-cases
+        text: Asked about a full lot, duplicate plates and unknown tickets
+        why: Naming the failure cases early shows you think about invalid input before writing code.
+        theme: validation
+  - name: Modelling
+    items:
+      - id: entities
+        text: "Separated the entities: lot, level, spot, vehicle type, ticket"
+        why: Each owns one thing. A Level that knows its free spots keeps the allocation loop simple.
+        theme: oop-modelling
+      - id: fits-on-type
+        text: Put "what fits where" in one place (on the vehicle type or a small table)
+        why: Adding a vehicle type (a bus, a van) is then one line, not a hunt through if-chains.
+        theme: extensibility
+      - id: free-spot-structure
+        text: Used a structure that finds the lowest free spot quickly
+        why: A sorted set or min-heap of free spot numbers per (level, size) makes park O(log n) instead of a scan of every spot.
+        theme: oop-modelling
+      - id: ticket-index
+        text: Kept tickets in a map by id, and parked plates in a set
+        why: Leave and the duplicate-plate check are then O(1).
+        theme: oop-modelling
+  - name: Follow-ups
+    items:
+      - id: pricing-strategy
+        text: Put pricing behind its own type (a strategy) instead of inside leave
+        why: The next ask is always a new rule (weekend rates, a daily cap, monthly passes); a pricing strategy swaps without touching parking.
+        theme: extensibility
+      - id: rounding
+        text: Got the fee boundaries right (14, 15, 60, 61 minutes)
+        why: Off-by-one on "started hour" is the classic bug; say the rule out loud and test the edges.
+        theme: testing
+      - id: ev-as-attribute
+        text: Modelled the charger as a spot attribute, not a new size
+        why: An EV spot is still compact or large; a flag keeps the fit rules and only changes the search order.
+        theme: oop-modelling
+      - id: thread-safety
+        text: Said how park and leave stay safe with several gates at once
+        why: Two gates can grab the same free spot; one lock around allocation (or per-level locks) is the expected answer.
+        theme: concurrency

@@ -1,0 +1,53 @@
+groups:
+  - name: Requirements
+    items:
+      - id: read-write-ratio
+        text: Called out the 100:1 read/write ratio and the skew
+        why: It decides where the effort goes — the read path and caching, not the write path.
+      - id: scope
+        text: Confirmed what is out of scope before designing
+        why: Keeps the time on the parts that are actually being asked.
+  - name: Estimates
+    items:
+      - id: storage-forever
+        text: Estimated storage over years, not just per day
+        why: 50M × ~500 B ≈ 25 GB/day ≈ 9 TB/year, and links are never deleted.
+      - id: code-length
+        text: Worked out how long codes must be
+        why: 62^7 ≈ 3.5 trillion codes, enough for ~190 years at 50M/day.
+      - id: cache-size
+        text: Sized the cache from the skew
+        why: The hot 1–2% of links fits in memory and absorbs most of the 150k/s.
+  - name: API and data model
+    items:
+      - id: api
+        text: Defined create, redirect and stats endpoints
+        why: "POST /links → code; GET /{code} → 302; GET /links/{code}/stats."
+      - id: kv-model
+        text: Chose a key-value model keyed by short code
+        why: Every read is a lookup by code, so a KV store sharded by code scales linearly.
+  - name: Design
+    items:
+      - id: id-generation
+        text: Generated codes without collisions or a central bottleneck
+        why: Range-allocated counters or a key service avoid random-and-retry and a single counter.
+      - id: cache-read-path
+        text: Put a cache in front of the store on the redirect path
+        why: Most redirects should never reach the database.
+      - id: async-clicks
+        text: Counted clicks off the request path
+        why: Appending to a log and aggregating later keeps redirects fast and survives spikes.
+      - id: stateless-tier
+        text: Kept the redirect service stateless behind a load balancer
+        why: Lets it scale horizontally and lose instances without losing anything.
+  - name: Deep dives
+    items:
+      - id: hot-keys
+        text: Handled a single viral link (hot key)
+        why: One code can exceed one cache shard; replicate hot entries or cache at the CDN edge.
+      - id: redirect-code
+        text: Discussed 301 vs 302 and its effect on analytics
+        why: Browsers cache a 301, so repeat clicks never reach you and go uncounted.
+      - id: availability
+        text: Explained how the redirect path stays up when a store shard is down
+        why: Replicas per shard and serving from cache keep 99.95% achievable.

@@ -1,0 +1,13 @@
+sources:
+  s1: { title: "Source one", url: "https://example.com/one", kind: candidate-reports }
+companies:
+  - id: google
+    name: Google
+    faang: true
+    questions:
+      - { problem: hld/tiny, reported_as: "Design tiny", source: s1 }
+      - { problem: hld/not-written, reported_as: "Design later", source: s1 }
+  - id: acme
+    name: Acme
+    questions:
+      - { problem: lld/counter, reported_as: "Counter", source: s1 }

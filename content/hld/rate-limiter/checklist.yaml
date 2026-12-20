@@ -1,0 +1,45 @@
+groups:
+  - name: Requirements
+    items:
+      - id: hard-or-soft
+        text: Asked how strict the limit must be
+        why: Allowing a few extra requests during races makes the design far simpler and faster.
+      - id: fail-open
+        text: Decided what happens when the limiter is down
+        why: Fail open (allow) usually beats taking the whole API down.
+  - name: Algorithm
+    items:
+      - id: algorithm-choice
+        text: Compared algorithms and picked one with reasons
+        why: Fixed window bursts at edges; sliding window log is exact but costly; token bucket or sliding window counter is the usual answer.
+      - id: memory
+        text: Estimated memory per key
+        why: 20M keys × ~50 B ≈ 1 GB — fits in a small Redis cluster.
+  - name: Design
+    items:
+      - id: shared-store
+        text: Kept counters in a shared, fast store
+        why: Per-server counters can't enforce a global limit across 300 servers.
+      - id: atomic
+        text: Made check-and-increment atomic
+        why: A Lua script or INCR + EXPIRE avoids read-modify-write races.
+      - id: placement
+        text: Placed the check in the gateway or as middleware
+        why: Rejecting early saves the API servers' work.
+      - id: rules-config
+        text: Loaded rules from config that changes without a deploy
+        why: Rules cached in each limiter, refreshed from a config store.
+      - id: headers
+        text: Returned 429 with Retry-After and remaining-quota headers
+        why: Well-behaved clients back off instead of hammering.
+  - name: Deep dives
+    items:
+      - id: latency
+        text: Kept the check under 5 ms
+        why: One round trip to a nearby Redis shard; shard by API key; no cross-region calls.
+      - id: local-batching
+        text: Considered local counting with periodic sync
+        why: Cuts store traffic for very hot keys at the cost of a little accuracy.
+      - id: multi-region
+        text: Discussed limits across regions
+        why: Per-region limits are simplest; global limits need async sync and accept drift.

@@ -1,0 +1,8 @@
+{
+  "name": "@doodle/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@doodle/rounds": "*", "yaml": "^2.9.1", "zod": "^4.6.7" }
+}

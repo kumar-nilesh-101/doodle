@@ -1,0 +1,82 @@
+# Homelab deployment, on the shared Postgres (see docker-compose.dev.yml for local work).
+#
+#   caddy ──► doodle ──► postgres            (homelab_frontend, homelab_infra)
+#             (node: API + static web)
+#                │
+#                └──► doodle-runner          (sandbox: internal, no route out)
+#                     compiles, tests and debugs LLD code
+#
+#   docker compose up -d --build
+#
+# Migrations run on start. The database and role must exist first (created once by hand in
+# the shared Postgres; see README).
+
+name: doodle
+
+services:
+  doodle:
+    build: .
+    image: localhost:5000/doodle:${DOODLE_TAG:-latest}
+    container_name: doodle
+    restart: unless-stopped
+    environment:
+      # Built from DOODLE_DB_* so rotating the password means editing secrets.env only.
+      # The password must be URL-safe.
+      DATABASE_URL: postgres://${DOODLE_DB_USER:?set DOODLE_DB_USER in /srv/secrets/secrets.env}:${DOODLE_DB_PASSWORD:?set DOODLE_DB_PASSWORD in /srv/secrets/secrets.env}@postgres:5432/${DOODLE_DB_NAME:?set DOODLE_DB_NAME in /srv/secrets/secrets.env}
+      # Reachable through the tunnel, so sign-in is mandatory. With Cloudflare Access in front,
+      # AUTH_MODE=cf-access takes the user from its header instead.
+      AUTH_MODE: ${DOODLE_AUTH_MODE:-password}
+      AUTH_PASSWORD: ${DOODLE_AUTH_PASSWORD:?set DOODLE_AUTH_PASSWORD in /srv/secrets/secrets.env}
+      SESSION_SECRET: ${DOODLE_SESSION_SECRET:?set DOODLE_SESSION_SECRET (32+ chars) in /srv/secrets/secrets.env}
+      RUNNER_URL: http://doodle-runner:8788
+      RUNNER_TOKEN: ${DOODLE_RUNNER_TOKEN:?set DOODLE_RUNNER_TOKEN in /srv/secrets/secrets.env}
+      TZ: ${DOODLE_TZ:-UTC}
+    networks: [frontend, infra, sandbox]
+    # Caddy reaches this over homelab_frontend; nothing is published to the host.
+    expose: ['8787']
+    depends_on:
+      doodle-runner:
+        condition: service_started
+
+  # Runs code you write: it gets nothing. No network beyond the private link to doodle, no
+  # secrets but its own token, a read-only filesystem and hard caps on memory, CPU and
+  # processes. Debug adapters run inside it too.
+  doodle-runner:
+    build:
+      context: .
+      dockerfile: apps/runner/Dockerfile
+    image: localhost:5000/doodle-runner:${DOODLE_TAG:-latest}
+    container_name: doodle-runner
+    restart: unless-stopped
+    init: true
+    read_only: true
+    environment:
+      RUNNER_TOKEN: ${DOODLE_RUNNER_TOKEN:?set DOODLE_RUNNER_TOKEN in /srv/secrets/secrets.env}
+      RUNNER_CONCURRENCY: '2'
+      RUNNER_DEBUG_SESSIONS: '2'
+    tmpfs:
+      # exec: Go runs the test binaries it builds here.
+      - /tmp:size=768m,mode=1777,exec
+    volumes:
+      # Go's build cache (the standard library, compiled once). Rebuildable: safe to delete.
+      - runner-cache:/cache
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 2g
+    cpus: 2.0
+    pids_limit: 512
+    networks: [sandbox]
+
+volumes:
+  runner-cache:
+
+networks:
+  frontend:
+    external: true
+    name: homelab_frontend
+  infra:
+    external: true
+    name: homelab_infra
+  # internal: no route out, so code can't reach the internet or the other networks.
+  sandbox:
+    internal: true

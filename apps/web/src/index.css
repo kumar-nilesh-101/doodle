@@ -1,0 +1,141 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/fira-code';
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  /* Code: Fira Code with its ligatures (>= as ≥, != as ≠, -> as an arrow). */
+  --font-code: 'Fira Code Variable', 'Geist Mono Variable', ui-monospace, monospace;
+
+  --color-bg: #0d0e10;
+  --color-sunken: #0f1013;
+  --color-board: #111216;
+  --color-panel: #15161a;
+  --color-raised: #1c1d22;
+  --color-hover: #24262c;
+  --color-line: #2a2c32;
+  --color-line-soft: #1f2126;
+  --color-fg: #ececef;
+  --color-fg-2: #d4d5da;
+  --color-muted: #a1a3ab;
+  --color-faint: #7d8089;
+  --color-ghost: #5c5f68;
+
+  --color-accent: #f0b341;
+  --color-accent-ink: #17130a;
+  --color-accent-soft: #26221a;
+
+  --color-easy: #5fd39a;
+  --color-easy-bg: #143024;
+  --color-medium: #f0b341;
+  --color-medium-bg: #33280f;
+  --color-hard: #ff8a7a;
+  --color-hard-bg: #3a1d1a;
+  --color-practice: #6fd6c9;
+  --color-practice-bg: #11302c;
+  --color-interview: #ff8a7a;
+  --color-interview-bg: #3a1d1a;
+  --color-pass: #5fd39a;
+  --color-fail: #ff8a7a;
+  --color-lean: #c8e08a;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+/* In the base layer so a utility (outline-none on an input inside a bordered field) overrides it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+.font-code {
+  font-family: var(--font-code);
+  font-feature-settings: 'liga' on, 'calt' on;
+  font-variant-ligatures: contextual;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Markdown from problem content (trusted: it lives in the repo). */
+.md {
+  line-height: 1.6;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.md h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-fg);
+  margin: 18px 0 6px;
+}
+.md p {
+  margin: 0 0 8px;
+}
+.md ul,
+.md ol {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md li::marker {
+  color: var(--color-faint);
+}
+.md li {
+  margin: 2px 0;
+}
+.md strong {
+  color: var(--color-fg);
+  font-weight: 600;
+}
+.md code {
+  font-family: var(--font-code);
+  font-feature-settings: 'liga' on, 'calt' on;
+  font-size: 0.92em;
+  background: rgb(255 255 255 / 0.06);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+.md pre {
+  background: var(--color-sunken);
+  border: 1px solid var(--color-line-soft);
+  border-radius: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+}
+.md pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Excalidraw's islands in the app's colours. */
+.board-host .excalidraw.theme--dark {
+  --island-bg-color: #1a1b20;
+  --default-bg-color: #111216;
+}

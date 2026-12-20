@@ -1,0 +1,30 @@
+stages:
+  - id: base
+    title: Park and leave
+    brief: |
+      Implement the parking lot as described: smallest spot that fits, lowest level first,
+      lowest-numbered spot; `leave` frees it and returns a receipt with fee 0; `available(size)`
+      counts free spots.
+  - id: fees
+    title: Hourly pricing
+    brief: |
+      The garage starts charging. The interface gains `setHourlyRate(type, cents)`: a rate per
+      **vehicle type**, in cents per hour (0 until set).
+
+      - Stays **under 15 minutes are free**.
+      - Otherwise every **started hour** is charged: 15 to 60 minutes is 1 hour, 61 minutes is 2.
+      - A rate change applies to vehicles that leave after it, whenever they parked.
+
+      The receipt's `fee` is now the amount to pay, in cents.
+  - id: ev
+    title: EV charging spots
+    brief: |
+      Some compact and large spots get chargers. Level specs gain `evCompact` and `evLarge`: of a
+      level's compact spots, the **last** `evCompact` have chargers (same for large). With 3 compact
+      spots and `evCompact` 1, compact spot 2 has the charger. Existing specs mean 0 chargers.
+
+      - New: `parkWithCharger(plate, type, at)` parks only in a charger spot (same size rules and
+        order). With no free charger spot that fits it fails with a **no charger** error.
+      - Plain `park` should keep charger spots free for EVs: it uses a charger spot only when no
+        spot without a charger fits, on any level.
+      - Fees don't change.

@@ -1,0 +1,48 @@
+groups:
+  - name: Requirements
+    items:
+      - id: group-size
+        text: Asked about group size and fan-out
+        why: Small groups can fan out on write; very large groups change the design.
+      - id: ordering
+        text: Pinned down the ordering guarantee
+        why: Per-conversation order is enough and much cheaper than global order.
+  - name: Estimates
+    items:
+      - id: connections
+        text: Estimated connection servers from 10M concurrent connections
+        why: At ~100k sockets per box that is ~100+ gateway servers, plus headroom.
+      - id: storage
+        text: Estimated 30 days of message storage
+        why: ~1.7B messages/day × ~200 B ≈ 350 GB/day ≈ 10 TB for 30 days, before replication.
+  - name: Design
+    items:
+      - id: persistent-connections
+        text: Used persistent connections (WebSocket) through a gateway tier
+        why: Polling cannot meet 300 ms delivery at this scale.
+      - id: presence-routing
+        text: Tracked which gateway each user is connected to
+        why: A session registry (e.g. Redis) lets the chat service route a message to the right gateway.
+      - id: persist-then-deliver
+        text: Persisted the message before acknowledging the sender
+        why: The sender must always see their own message, even if delivery fails.
+      - id: sequence-ids
+        text: Ordered messages with per-conversation sequence numbers
+        why: Clocks drift; a sequence per conversation gives a stable order for history.
+      - id: async-push
+        text: Sent push notifications through a queue with retries
+        why: The provider is flaky; a queue isolates it from the send path.
+      - id: history-store
+        text: Chose a store partitioned by conversation for history
+        why: History is always read by conversation, newest first (e.g. Cassandra by conversation_id, seq).
+  - name: Deep dives
+    items:
+      - id: reconnect
+        text: Explained how a client catches up after reconnecting
+        why: The client sends its last seen sequence per conversation and fetches the gap.
+      - id: dedup
+        text: Made sends idempotent with a client message id
+        why: Mobile retries would otherwise create duplicates.
+      - id: gateway-failure
+        text: Handled a gateway server dying
+        why: Clients reconnect elsewhere, the registry updates, and the catch-up covers the gap.

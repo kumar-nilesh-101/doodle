@@ -1,0 +1,3 @@
+stages:
+  - { id: base, title: Count, brief: "Implement `inc` and `value`." }
+  - { id: reset, title: Reset, brief: "Now add `reset`." }

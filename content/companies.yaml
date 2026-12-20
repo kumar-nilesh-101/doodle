@@ -1,0 +1,208 @@
+# Which companies have reportedly asked each problem, and where that claim comes from.
+#
+# Companies do not publish their interview questions. Every entry below comes from candidate reports aggregated
+# by prep sites, forums or Glassdoor. "candidate-reports" = the source collects reports from candidates;
+# "prep-site" = a prep site's list whose provenance is not shown (lower confidence).
+# Problems are `<round>/<id>`. Tags for problems not written yet are kept and listed in docs/catalog.md.
+
+sources:
+  dg30: { title: "DesignGurus — Every System Design Question You'll Get at FAANG, Ranked by Difficulty (2026)", url: "https://designgurus.substack.com/p/30-system-design-interview-questions", kind: candidate-reports }
+  trueinterview: { title: "TrueInterview — Big Tech System Design Questions by Company and Round (2026)", url: "https://trueinterview.io/study/big-tech-system-design-questions-by-company-and-round-2026", kind: candidate-reports }
+  igo_meta: { title: "IGotAnOffer — Meta system design interview", url: "https://igotanoffer.com/blogs/tech/meta-system-design-interview", kind: candidate-reports }
+  igo_amazon: { title: "IGotAnOffer — Amazon system design interview (57 Glassdoor-reported questions)", url: "https://igotanoffer.com/en/advice/amazon-system-design-interview", kind: candidate-reports }
+  glassdoor_amazon: { title: "Glassdoor — Amazon software engineer interview reviews", url: "https://www.glassdoor.com/Interview/Amazon-Interview-Questions-E6036.htm", kind: candidate-reports }
+  igo_google: { title: "IGotAnOffer — Google system design interview", url: "https://igotanoffer.com/blogs/tech/google-system-design-interview", kind: candidate-reports }
+  edu_google: { title: "Educative — Top Google system design interview questions", url: "https://educative.io/blog/google-system-design-interview-questions", kind: prep-site }
+  dg_meta: { title: "DesignGurus — Top system design interview questions for Meta", url: "https://www.designgurus.io/answers/detail/what-are-the-top-system-design-interview-questions-for-meta-interview", kind: prep-site }
+  jobright_meta: { title: "Jobright — Meta technical interview questions (2026)", url: "https://jobright.ai/blog/meta-technical-interview-questions-complete-guide-2026/", kind: prep-site }
+  exp_netflix: { title: "Exponent — Netflix system design interview", url: "https://www.tryexponent.com/blog/netflix-system-design-interview", kind: candidate-reports }
+  prepfully_netflix: { title: "Prepfully — Netflix software engineer interview guide", url: "https://prepfully.com/interview-guides/netflix-software-engineer", kind: candidate-reports }
+  ik_netflix: { title: "Interview Kickstart — Netflix system design interview questions", url: "https://interviewkickstart.com/blogs/articles/netflix-system-design-interview-questions", kind: prep-site }
+  dg_companies: { title: "DesignGurus — Which companies take system design interviews?", url: "https://www.designgurus.io/answers/detail/which-companies-take-system-design-interviews", kind: prep-site }
+  exp_stripe: { title: "Exponent — Stripe system design interview", url: "https://www.tryexponent.com/blog/stripe-system-design-interview", kind: candidate-reports }
+  edu_apple: { title: "Educative — Top system design interview questions at Apple", url: "https://www.educative.io/blog/apple-system-design-interview-questions", kind: prep-site }
+  ik_apple: { title: "Interview Kickstart — Apple system design interview questions", url: "https://interviewkickstart.com/blogs/interview-questions/apple-system-design-interview-questions", kind: prep-site }
+  sdh_apple: { title: "System Design Handbook — Apple system design interview", url: "https://www.systemdesignhandbook.com/guides/apple-system-design-interview/", kind: prep-site }
+
+companies:
+  - id: google
+    name: Google
+    faang: true
+    questions:
+      - { problem: hld/url-shortener, reported_as: "Design a URL shortener", source: dg30 }
+      - { problem: hld/rate-limiter, reported_as: "Design a rate limiter", source: dg30 }
+      - { problem: hld/notifications, reported_as: "Design a notification system", source: dg30 }
+      - { problem: hld/chat, reported_as: "Design a chat system like WhatsApp", source: dg30 }
+      - { problem: hld/autocomplete, reported_as: "Design search autocomplete / typeahead", source: dg30 }
+      - { problem: hld/file-sync, reported_as: "Design Google Drive / Dropbox", source: dg30 }
+      - { problem: hld/maps-navigation, reported_as: "Design Google Maps", source: dg30 }
+      - { problem: hld/collab-editor, reported_as: "Design Google Docs", source: dg30 }
+      - { problem: hld/ride-hailing, reported_as: "Design Uber", source: edu_google }
+      - { problem: hld/video-streaming, reported_as: "Design a video streaming service", source: edu_google }
+      - { problem: hld/news-feed, reported_as: "Design a newsfeed system", source: edu_google }
+      - { problem: hld/email-service, reported_as: "Design Gmail server infrastructure", source: igo_google }
+      - { problem: hld/calendar, reported_as: "Design Google Calendar", source: dg_companies }
+      - { problem: hld/web-search, reported_as: "Search infrastructure questions", source: trueinterview }
+  - id: meta
+    name: Meta
+    faang: true
+    questions:
+      - { problem: hld/photo-sharing, reported_as: "Design Instagram (most reported Meta question)", source: igo_meta }
+      - { problem: hld/news-feed, reported_as: "Design the Facebook news feed", source: trueinterview }
+      - { problem: hld/url-shortener, reported_as: "Design a URL shortener", source: dg30 }
+      - { problem: hld/chat, reported_as: "Design WhatsApp / Messenger", source: dg30 }
+      - { problem: hld/autocomplete, reported_as: "Design typeahead", source: dg30 }
+      - { problem: hld/file-sync, reported_as: "Design Dropbox / Google Drive", source: dg30 }
+      - { problem: hld/ride-hailing, reported_as: "Design Uber or Lyft", source: dg30 }
+      - { problem: hld/collab-editor, reported_as: "Design a collaborative editor", source: dg30 }
+      - { problem: hld/short-video-feed, reported_as: "Reels / short video recommendation", source: trueinterview }
+      - { problem: hld/job-recommendations, reported_as: "Recommendation and ranking systems", source: trueinterview }
+      - { problem: hld/llm-serving, reported_as: "Design a system that serves an LLM", source: jobright_meta }
+  - id: amazon
+    name: Amazon
+    faang: true
+    questions:
+      - { problem: hld/parking-payment, reported_as: "Design a parking payment system (one of the most repeated)", source: igo_amazon }
+      - { problem: hld/ecommerce-checkout, reported_as: "Design Amazon's online store", source: igo_amazon }
+      - { problem: hld/log-aggregation, reported_as: "Design a centralized logging system", source: glassdoor_amazon }
+      - { problem: hld/pastebin, reported_as: "Design Pastebin", source: glassdoor_amazon }
+      - { problem: hld/food-delivery, reported_as: "Design a food delivery system like Swiggy", source: glassdoor_amazon }
+      - { problem: hld/trending-hashtags, reported_as: "Design real-time Twitter hashtag monitoring", source: glassdoor_amazon }
+      - { problem: hld/payments, reported_as: "Design the payment system for an e-commerce place-order flow", source: glassdoor_amazon }
+      - { problem: hld/url-shortener, reported_as: "Design a URL shortener", source: dg30 }
+      - { problem: hld/rate-limiter, reported_as: "Design a rate limiter", source: dg30 }
+      - { problem: hld/notifications, reported_as: "Design a notification system", source: dg30 }
+      - { problem: hld/file-sync, reported_as: "Design Google Drive / Dropbox", source: dg30 }
+      - { problem: hld/hotel-booking, reported_as: "Design a hotel reservation system", source: dg30 }
+      - { problem: hld/metrics-platform, reported_as: "Design a metrics system", source: trueinterview }
+      - { problem: hld/news-feed, reported_as: "Design a news feed", source: trueinterview }
+  - id: apple
+    name: Apple
+    faang: true
+    note: "No candidate-verified Apple questions were found; these come from prep-site lists (lower confidence)."
+    questions:
+      - { problem: hld/music-streaming, reported_as: "Design Apple Music", source: edu_apple }
+      - { problem: hld/maps-navigation, reported_as: "Design Apple Maps", source: edu_apple }
+      - { problem: hld/item-tracker, reported_as: "Design the AirTag tracking system", source: edu_apple }
+      - { problem: hld/app-store, reported_as: "Design the App Store", source: edu_apple }
+      - { problem: hld/notifications, reported_as: "Design push notification delivery for iOS", source: ik_apple }
+      - { problem: hld/file-sync, reported_as: "iCloud sync architecture", source: sdh_apple }
+  - id: netflix
+    name: Netflix
+    faang: true
+    questions:
+      - { problem: hld/ads-frequency-cap, reported_as: "Design an ads frequency-capping system", source: exp_netflix }
+      - { problem: hld/autocomplete, reported_as: "Design search autocomplete", source: dg30 }
+      - { problem: hld/chat, reported_as: "Design Facebook Messenger", source: prepfully_netflix }
+      - { problem: hld/video-streaming, reported_as: "Design a video streaming architecture", source: ik_netflix }
+  - id: microsoft
+    name: Microsoft
+    faang: false
+    questions:
+      - { problem: hld/rate-limiter, reported_as: "Design a rate limiter", source: dg30 }
+      - { problem: hld/file-sync, reported_as: "Design Google Drive / Dropbox", source: dg30 }
+      - { problem: hld/hotel-booking, reported_as: "Design a hotel booking system", source: trueinterview }
+      - { problem: hld/url-shortener, reported_as: "Design TinyURL", source: trueinterview }
+  - id: uber
+    name: Uber
+    questions:
+      - { problem: hld/ride-hailing, reported_as: "Match riders with drivers in real time", source: dg30 }
+      - { problem: hld/maps-navigation, reported_as: "Design Google Maps", source: dg30 }
+      - { problem: hld/rate-limiter, reported_as: "Design a rate limiter", source: dg30 }
+      - { problem: hld/notifications, reported_as: "Design a notification system", source: dg30 }
+      - { problem: hld/surge-pricing, reported_as: "Design dynamic pricing for ride-hailing", source: dg_companies }
+      - { problem: hld/restaurant-recommendations, reported_as: "Design a nearby restaurant recommendation system", source: trueinterview }
+      - { problem: hld/ab-testing, reported_as: "Design a pricing-model experiment / switchback", source: trueinterview }
+  - id: airbnb
+    name: Airbnb
+    questions:
+      - { problem: hld/hotel-booking, reported_as: "Design a hotel booking system", source: trueinterview }
+      - { problem: hld/notifications, reported_as: "Design a notification system", source: dg30 }
+      - { problem: hld/ab-testing, reported_as: "Design an A/B testing platform", source: trueinterview }
+      - { problem: hld/team-chat, reported_as: "Design a Slack-like chat system", source: trueinterview }
+  - id: stripe
+    name: Stripe
+    questions:
+      - { problem: hld/rate-limiter, reported_as: "Build a custom rate limiter", source: exp_stripe }
+      - { problem: hld/payments, reported_as: "Design a payment system", source: dg30 }
+  - id: linkedin
+    name: LinkedIn
+    questions:
+      - { problem: hld/metrics-platform, reported_as: "Metrics & monitoring platform", source: trueinterview }
+      - { problem: hld/job-scheduler, reported_as: "Design a job scheduler", source: trueinterview }
+      - { problem: hld/calendar, reported_as: "Design Google Calendar", source: dg_companies }
+      - { problem: hld/job-recommendations, reported_as: "Design a job recommendation system", source: dg_companies }
+      - { problem: hld/chat, reported_as: "Design a scalable messaging system for InMail", source: dg_companies }
+  - id: pinterest
+    name: Pinterest
+    questions:
+      - { problem: hld/rate-limiter, reported_as: "Design a rate limiter", source: dg30 }
+      - { problem: hld/notifications, reported_as: "Design a notification system", source: dg30 }
+      - { problem: hld/inventory-management, reported_as: "Design an inventory management system", source: trueinterview }
+  - id: doordash
+    name: DoorDash
+    questions:
+      - { problem: hld/restaurant-recommendations, reported_as: "Design a nearby restaurant recommendation system", source: trueinterview }
+      - { problem: hld/metrics-platform, reported_as: "Design a metrics system", source: trueinterview }
+      - { problem: hld/notifications, reported_as: "Design an alert notification system", source: trueinterview }
+      - { problem: hld/job-scheduler, reported_as: "Design a job scheduler", source: trueinterview }
+  - id: dropbox
+    name: Dropbox
+    questions:
+      - { problem: hld/file-sync, reported_as: "Design Dropbox", source: dg30 }
+  - id: openai
+    name: OpenAI
+    questions:
+      - { problem: hld/payments, reported_as: "Design a payment system", source: trueinterview }
+      - { problem: hld/coffee-ordering, reported_as: "Payment / coffee-shop ordering", source: trueinterview }
+      - { problem: hld/team-chat, reported_as: "Design a Slack-like chat system", source: trueinterview }
+  - id: anthropic
+    name: Anthropic
+    questions:
+      - { problem: hld/llm-serving, reported_as: "Design a GPU inference serving system", source: trueinterview }
+  - id: databricks
+    name: Databricks
+    questions:
+      - { problem: hld/price-tracker, reported_as: "Design a book price aggregator", source: trueinterview }
+      - { problem: hld/team-chat, reported_as: "Design a Slack-like chat system", source: trueinterview }
+  - id: robinhood
+    name: Robinhood
+    questions:
+      - { problem: hld/job-scheduler, reported_as: "Design a job scheduler", source: trueinterview }
+  - id: bytedance
+    name: ByteDance
+    questions:
+      - { problem: hld/payments, reported_as: "Design a payment system", source: trueinterview }
+  - id: salesforce
+    name: Salesforce
+    questions:
+      - { problem: hld/coffee-ordering, reported_as: "Coffee ordering system design", source: trueinterview }
+  - id: oracle
+    name: Oracle
+    questions:
+      - { problem: hld/metrics-platform, reported_as: "VM health monitoring at 1M scale", source: trueinterview }
+  - id: atlassian
+    name: Atlassian
+    questions:
+      - { problem: hld/rate-limiter, reported_as: "Design a rate limiter", source: dg30 }
+  - id: instacart
+    name: Instacart
+    questions:
+      - { problem: hld/notifications, reported_as: "Design a notification system", source: dg30 }
+  - id: booking
+    name: Booking.com
+    questions:
+      - { problem: hld/hotel-booking, reported_as: "Design a hotel reservation system", source: dg30 }
+  - id: square
+    name: Square
+    questions:
+      - { problem: hld/hotel-booking, reported_as: "Design a hotel reservation system", source: dg30 }
+  - id: paypal
+    name: PayPal
+    questions:
+      - { problem: hld/payments, reported_as: "Design a payment system", source: dg30 }
+  - id: capital-one
+    name: Capital One
+    questions:
+      - { problem: hld/payments, reported_as: "Design a payment system", source: dg30 }
+

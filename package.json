@@ -1,0 +1,36 @@
+{
+  "name": "doodle",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev:api": "node --watch apps/api/src/server.ts",
+    "dev:web": "npm -w @doodle/web run dev",
+    "dev:runner": "node --watch apps/runner/src/server.ts",
+    "build": "npm -w @doodle/web run build",
+    "start": "node apps/api/src/server.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json && tsc -p apps/web/tsconfig.json",
+    "test:e2e": "npm run build && playwright test",
+    "content:check": "node tools/validate-content.ts",
+    "catalog": "node tools/gen-catalog.ts",
+    "verify:lld": "node tools/verify-lld.ts",
+    "toolchains": "node tools/fetch-toolchains.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

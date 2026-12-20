@@ -1,0 +1,10 @@
+node_modules
+dist
+.cache
+*.log
+.env
+.DS_Store
+coverage
+apps/runner/.toolchains/
+test-results
+playwright-report
