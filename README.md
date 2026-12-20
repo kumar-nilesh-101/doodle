@@ -50,6 +50,7 @@ waits on a password prompt. The runner container doesn't have this problem.
 npm run typecheck
 npm test                 # content, API (against doodle_test), runner and debugger
 npm run content:check    # schemas and layout of content/
+npm run catalog          # regenerate docs/catalog.md, the ranked, company-wise problem bank
 npm run verify:lld       # every LLD reference passes all stages; every starter fails
 npm run test:e2e         # Playwright: builds the web app, starts runner + API
 ```
@@ -79,8 +80,14 @@ One session per user; it ends after 5 idle minutes or 15 in all.
 
 ## Writing content
 
+The problem bank is [docs/catalog.md](docs/catalog.md): every problem, written or not, ranked by how
+many companies reportedly ask it (FAANG counts double), plus each company's list with the source of
+every tag. To write a backlog problem, add its folder and remove its entry from `backlog.yaml`;
+then run `npm run catalog` (CI fails if the doc is stale).
+
 ```
 content/companies.yaml                       company → problems, each with a source
+content/backlog.yaml                         problems not written yet (v1: true = in the first 20 + 20)
 content/hld/<id>/problem.md                  frontmatter + the brief
                  checklist.yaml              what an interviewer listens for, with why
                  reference/notes.md          (+ optional reference/board.excalidraw)
@@ -113,4 +120,12 @@ Once, by hand, on the server:
    `CREATE ROLE doodle LOGIN PASSWORD '<url-safe>'; CREATE DATABASE doodle OWNER doodle;`
 2. Add to `/srv/secrets/secrets.env`: `DOODLE_DB_USER`, `DOODLE_DB_PASSWORD`, `DOODLE_DB_NAME=doodle`,
    `DOODLE_AUTH_PASSWORD`, `DOODLE_SESSION_SECRET` (32+ chars), `DOODLE_RUNNER_TOKEN`.
-3. Add a Caddy site for `doodle:8787`.
+3. Clone to `/srv/projects/doodle` and link it: `ln -s /srv/projects/doodle /srv/homelab/apps/doodle`.
+4. Caddy site `/srv/homelab/apps/caddy/sites/doodle.caddy` proxying `doodle.knilesh.dev` to
+   `doodle:8787`, then `docker exec caddy caddy reload --config /etc/caddy/Caddyfile`.
+5. Cloudflare tunnel: a published route for `doodle.knilesh.dev` → `https://localhost:443`, with
+   Origin Server Name `doodle.knilesh.dev`.
+
+To deploy by hand: `git pull` in `/srv/projects/doodle`, then
+`scripts/safe-compose doodle up -d --build`. Jenkins deploys through `scripts/ci-deploy.sh`
+once `doodle` is listed in `scripts/ci-apps.txt`.

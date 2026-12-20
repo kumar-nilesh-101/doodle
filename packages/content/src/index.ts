@@ -2,7 +2,8 @@
  * Loads problems from `content/` and checks them. Everything is read once into memory: the
  * whole catalog is a few megabytes at most.
  *
- *   content/companies.yaml
+ *   content/companies.yaml       which companies reportedly ask which problems, with sources
+ *   content/backlog.yaml         problems in the bank that are not written yet
  *   content/hld/<id>/problem.md, checklist.yaml, reference/notes.md, reference/board.excalidraw?
  *   content/lld/<id>/problem.md, checklist.yaml, stages.yaml, reference/notes.md,
  *     <lang>/starter/**            files you start with (editable)
@@ -16,11 +17,13 @@ import { join, relative, sep } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import type { z } from 'zod';
 import {
+  BacklogFile,
   ChecklistFile,
   CompaniesFile,
   LANGUAGES,
   ProblemFrontmatter,
   StagesFile,
+  type BacklogEntry,
   type Checklist,
   type CompanyTag,
   type Language,
@@ -61,6 +64,8 @@ export interface Catalog {
   root: string;
   problems: Map<string, Problem>;
   companies: CompaniesFile;
+  /** Problems not written yet, by key. Company tags point at these or at written problems. */
+  backlog: Map<string, BacklogEntry>;
   /** Company tags that point at problems not written yet (listed in docs/catalog.md). */
   pending: { company: string; problem: string; reportedAs: string }[];
 }
@@ -123,6 +128,9 @@ export function loadCatalog(root: string): Catalog {
   const errors: string[] = [];
   const companies = readYaml(join(root, 'companies.yaml'), CompaniesFile, errors, root) ?? { sources: {}, companies: [] };
   const problems = new Map<string, Problem>();
+  // Optional: a content folder with nothing planned has no backlog.
+  const backlogPath = join(root, 'backlog.yaml');
+  const backlogFile = (existsSync(backlogPath) && readYaml(backlogPath, BacklogFile, errors, root)) || { problems: [] };
 
   for (const round of ['hld', 'lld'] as const) {
     for (const id of subdirs(join(root, round))) {
@@ -207,15 +215,32 @@ export function loadCatalog(root: string): Catalog {
     }
   }
 
+  const backlog = new Map<string, BacklogEntry>();
+  for (const b of backlogFile.problems) {
+    if (backlog.has(b.key)) errors.push(`backlog.yaml: ${b.key} is listed twice`);
+    else if (problems.has(b.key)) errors.push(`backlog.yaml: ${b.key} is written now; remove it from the backlog`);
+    backlog.set(b.key, b);
+  }
+
   const pending: Catalog['pending'] = [];
+  const companyIds = new Set<string>();
   for (const c of companies.companies) {
+    if (companyIds.has(c.id)) errors.push(`companies.yaml: company ${c.id} is listed twice`);
+    companyIds.add(c.id);
+    const seen = new Set<string>();
     for (const q of c.questions) {
+      if (seen.has(q.problem)) errors.push(`companies.yaml: ${c.id} tags ${q.problem} twice`);
+      seen.add(q.problem);
       const src = companies.sources[q.source];
       if (!src) {
         errors.push(`companies.yaml: ${c.id} → ${q.problem}: unknown source "${q.source}"`);
         continue;
       }
       const p = problems.get(q.problem);
+      if (!p && !backlog.has(q.problem)) {
+        errors.push(`companies.yaml: ${c.id} → ${q.problem}: not written and not in backlog.yaml`);
+        continue;
+      }
       if (!p) {
         pending.push({ company: c.name, problem: q.problem, reportedAs: q.reported_as });
         continue;
@@ -228,7 +253,7 @@ export function loadCatalog(root: string): Catalog {
   for (const p of problems.values()) p.companies.sort((a, b) => Number(b.faang) - Number(a.faang) || a.name.localeCompare(b.name));
 
   if (errors.length) throw new ContentError(errors);
-  return { root, problems, companies, pending };
+  return { root, problems, companies, backlog, pending };
 }
 
 export function toSummary(p: Problem): ProblemSummary {
@@ -256,4 +281,66 @@ export function givenFiles(pack: LanguagePack, stages: Stage[], unlocked: number
   const byPath = new Map<string, FileEntry>();
   for (const st of stages.slice(0, unlocked + 1)) for (const f of pack.given[st.id] ?? []) byPath.set(f.path, f);
   return [...byPath.values()];
+}
+
+// ---------------------------------------------------------------------------------------------
+// The problem bank: written and backlog problems together, ranked by how widely they are asked
+// ---------------------------------------------------------------------------------------------
+
+export interface BankTag {
+  companyId: string;
+  company: string;
+  faang: boolean;
+  reportedAs: string;
+  source: { id: string; title: string; url: string; kind: 'candidate-reports' | 'prep-site' };
+}
+
+export interface BankEntry {
+  key: string;
+  round: RoundId;
+  id: string;
+  title: string;
+  aka: string[];
+  difficulty: ProblemFrontmatter['difficulty'];
+  minutes: number;
+  tags: string[];
+  summary: string;
+  written: boolean;
+  /** Written, or picked for the first 20 + 20. */
+  v1: boolean;
+  /** FAANG first, then by name. */
+  companies: BankTag[];
+  /** One point per company that reportedly asks it, two for FAANG. */
+  score: number;
+}
+
+/** Every problem in the bank, ranked per round: score, then tags backed by candidate reports, then title. */
+export function problemBank(c: Catalog): BankEntry[] {
+  const tags = new Map<string, BankTag[]>();
+  for (const co of c.companies.companies) {
+    for (const q of co.questions) {
+      const s = c.companies.sources[q.source];
+      const list = tags.get(q.problem) ?? [];
+      list.push({ companyId: co.id, company: co.name, faang: co.faang, reportedAs: q.reported_as, source: { id: q.source, ...s } });
+      tags.set(q.problem, list);
+    }
+  }
+  const entries: BankEntry[] = [];
+  const push = (key: string, m: Omit<BankEntry, 'key' | 'round' | 'id' | 'companies' | 'score'>) => {
+    const [round, id] = key.split('/') as [RoundId, string];
+    const companies = (tags.get(key) ?? []).sort((a, b) => Number(b.faang) - Number(a.faang) || a.company.localeCompare(b.company));
+    entries.push({ key, round, id, ...m, companies, score: companies.reduce((n, t) => n + (t.faang ? 2 : 1), 0) });
+  };
+  for (const p of c.problems.values()) {
+    const { title, aka, difficulty, minutes, tags: topics, summary } = p.meta;
+    push(p.key, { title, aka, difficulty, minutes, tags: topics, summary, written: true, v1: true });
+  }
+  for (const b of c.backlog.values()) {
+    const { title, aka, difficulty, minutes, tags: topics, summary, v1 } = b;
+    push(b.key, { title, aka, difficulty, minutes, tags: topics, summary, written: false, v1 });
+  }
+  const candidate = (e: BankEntry) => e.companies.filter((t) => t.source.kind === 'candidate-reports').length;
+  return entries.sort(
+    (a, b) => a.round.localeCompare(b.round) || b.score - a.score || candidate(b) - candidate(a) || a.title.localeCompare(b.title),
+  );
 }

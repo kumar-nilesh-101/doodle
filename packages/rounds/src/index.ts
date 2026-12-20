@@ -151,6 +151,8 @@ export const CompaniesFile = z.object({
       id: slug,
       name: z.string(),
       faang: z.boolean().default(false),
+      /** Caveat shown with the company, e.g. when every tag is low confidence. */
+      note: z.string().optional(),
       questions: z.array(
         z.object({
           /** `<round>/<problem id>`. */
@@ -163,6 +165,26 @@ export const CompaniesFile = z.object({
   ),
 });
 export type CompaniesFile = z.infer<typeof CompaniesFile>;
+
+/** Problems in the bank that are not written yet (content/backlog.yaml). */
+export const BacklogFile = z.object({
+  problems: z.array(
+    z.object({
+      /** `<round>/<problem id>`. */
+      key: z.string().regex(/^(hld|lld)\/[a-z0-9]+(-[a-z0-9]+)*$/),
+      title: z.string().min(1),
+      aka: z.array(z.string()).default([]),
+      difficulty: Difficulty,
+      minutes: z.number().int().min(10).max(120),
+      tags: z.array(z.string()).default([]),
+      summary: z.string().min(1),
+      /** Picked for the first 20 + 20 to write. */
+      v1: z.boolean().default(false),
+    }),
+  ),
+});
+export type BacklogFile = z.infer<typeof BacklogFile>;
+export type BacklogEntry = BacklogFile['problems'][number];
 
 // ---------------------------------------------------------------------------------------------
 // API shapes shared by the server and the web app

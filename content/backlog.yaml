@@ -1,0 +1,749 @@
+# Problems in the bank that are not written yet. Company tags (companies.yaml) point at these
+# or at written problems; docs/catalog.md ranks them all (npm run catalog).
+#
+# When a problem is written, remove its entry here: the problem's own files take over.
+# v1: true marks the picks for the first 20 HLD + 20 LLD (written problems count towards them).
+
+problems:
+  # ── HLD (metadata carried over from diagrammatic) ───────────────────────
+  - key: hld/ab-testing
+    v1: true
+    title: "A/B Testing Platform"
+    aka: ["Experimentation platform","Optimizely"]
+    difficulty: medium
+    minutes: 45
+    tags: [config, streaming, warehouse, batch]
+    summary: "Assign users to experiment variants in microseconds and compute experiment results from billions of exposures."
+  - key: hld/ad-click-aggregator
+    title: "Ad Click Aggregator"
+    difficulty: medium
+    minutes: 45
+    tags: [streaming, exactly-once, aggregation, time-series]
+    summary: "Count a million ad clicks per second exactly once and give advertisers minute-level metrics."
+  - key: hld/ads-frequency-cap
+    title: "Ads Frequency Capping"
+    difficulty: medium
+    minutes: 35
+    tags: [counters, low-latency, caching, streaming]
+    summary: "Decide in under 20 ms whether a user may see an ad again, enforcing caps like \"3 times per day\"."
+  - key: hld/app-store
+    title: "App Store"
+    aka: ["Apple App Store","Google Play"]
+    difficulty: medium
+    minutes: 45
+    tags: [cdn, search, payments, review-pipeline]
+    summary: "Let users discover, buy and download apps, and let developers publish through a review pipeline."
+  - key: hld/autocomplete
+    v1: true
+    title: "Search Autocomplete (Typeahead)"
+    aka: ["Google Suggest"]
+    difficulty: medium
+    minutes: 40
+    tags: [caching, cdn, precompute, batch]
+    summary: "Suggest the top completions for every keystroke within 50 ms, rebuilt hourly from search logs."
+  - key: hld/calendar
+    v1: true
+    title: "Calendar Service"
+    aka: ["Google Calendar","Outlook Calendar"]
+    difficulty: medium
+    minutes: 45
+    tags: [fan-out, scheduling, reminders, wide-column]
+    summary: "Create meetings with attendees, show everyone's calendar instantly and send reminders on time."
+  - key: hld/code-deployment
+    title: "Code Build and Deployment System"
+    aka: ["CI/CD pipeline","Spinnaker"]
+    difficulty: medium
+    minutes: 45
+    tags: [queues, object-storage, cdn, workers, fleet-management]
+    summary: "Build artifacts from commits and roll them out to 100,000 hosts safely and quickly."
+  - key: hld/coffee-ordering
+    title: "Coffee Shop Mobile Ordering"
+    aka: ["Starbucks mobile order"]
+    difficulty: easy
+    minutes: 30
+    tags: [ordering, payments, realtime, idempotency]
+    summary: "Let customers order and pay ahead, and push orders to the right store's barista screens instantly."
+  - key: hld/collab-editor
+    v1: true
+    title: "Collaborative Document Editor"
+    aka: ["Google Docs","Figma multiplayer","Notion"]
+    difficulty: hard
+    minutes: 60
+    tags: [realtime, ordering, sticky-routing, event-sourcing, snapshots]
+    summary: "Let many people edit the same document at once with every keystroke ordered and broadcast in real time."
+  - key: hld/dating-app
+    title: "Swipe-based Dating App"
+    aka: ["Tinder","Bumble"]
+    difficulty: medium
+    minutes: 45
+    tags: [geo, high-write, matching, precompute, push]
+    summary: "Serve stacks of nearby profiles, record hundreds of thousands of swipes per second and detect matches instantly."
+  - key: hld/digital-wallet
+    title: "Digital Wallet and P2P Transfers"
+    aka: ["Venmo","Cash App","PayPal wallet"]
+    difficulty: hard
+    minutes: 55
+    tags: [ledger, consistency, idempotency, durability]
+    summary: "Move money between users instantly with a double-entry ledger that never loses a cent."
+  - key: hld/ecommerce-checkout
+    title: "E-commerce Store and Checkout"
+    aka: ["Amazon online store","Shopify"]
+    difficulty: medium
+    minutes: 50
+    tags: [catalog, cart, inventory, payments, idempotency]
+    summary: "Serve product pages at scale and run a checkout that never oversells and never double-charges."
+  - key: hld/email-service
+    title: "Email Service (Webmail)"
+    aka: ["Gmail","Outlook.com"]
+    difficulty: medium
+    minutes: 50
+    tags: [storage, search, queues, attachments]
+    summary: "Receive, store, search and send email for 500 million mailboxes."
+  - key: hld/feature-flags
+    title: "Feature Flag Service"
+    aka: ["LaunchDarkly"]
+    difficulty: easy
+    minutes: 25
+    tags: [config, caching, push, propagation]
+    summary: "Serve feature-flag configuration to 100,000 app servers and propagate changes within seconds."
+  - key: hld/file-sync
+    v1: true
+    title: "Cloud File Storage and Sync"
+    aka: ["Dropbox","Google Drive","iCloud Drive","OneDrive"]
+    difficulty: medium
+    minutes: 45
+    tags: [object-storage, consistency, sync, notifications]
+    summary: "Store users' files and keep every device in sync within seconds, without ever losing a file."
+  - key: hld/fitness-tracking
+    title: "Fitness Activity Tracking"
+    aka: ["Strava"]
+    difficulty: medium
+    minutes: 45
+    tags: [object-storage, fan-out, async-processing, leaderboards]
+    summary: "Upload workouts with GPS tracks, compute segment leaderboards and share activities with followers."
+  - key: hld/food-delivery
+    title: "Food Delivery Platform"
+    aka: ["DoorDash","Uber Eats","Swiggy"]
+    difficulty: medium
+    minutes: 50
+    tags: [orders, geo, realtime, payments, location-streams]
+    summary: "Take food orders, dispatch couriers and show live order and courier tracking."
+  - key: hld/global-profiles
+    title: "Global User Profile Service (Multi-Region)"
+    aka: ["Netflix/Facebook user profile service"]
+    difficulty: hard
+    minutes: 60
+    tags: [multi-region, replication, geo-routing, failover]
+    summary: "Serve user profiles worldwide in under 100 ms including network, surviving the loss of a whole region."
+  - key: hld/hotel-booking
+    v1: true
+    title: "Hotel Reservation System"
+    aka: ["Booking.com","Airbnb","Expedia"]
+    difficulty: medium
+    minutes: 45
+    tags: [consistency, transactions, search, payments, caching]
+    summary: "Search availability fast and book rooms without ever double-booking, with payment in the loop."
+  - key: hld/id-generator
+    title: "Distributed Unique ID Generator"
+    aka: ["Twitter Snowflake"]
+    difficulty: easy
+    minutes: 20
+    tags: [id-generation, coordination, availability]
+    summary: "Hand out unique, roughly time-ordered 64-bit IDs to every service in the company without a central bottleneck."
+  - key: hld/image-hosting
+    title: "Image Hosting"
+    aka: ["Imgur"]
+    difficulty: easy
+    minutes: 30
+    tags: [object-storage, cdn, async-processing, media]
+    summary: "Upload, store and serve images with thumbnails generated in the background."
+  - key: hld/inventory-management
+    title: "Inventory Management"
+    difficulty: medium
+    minutes: 40
+    tags: [consistency, ledger, caching, reconciliation]
+    summary: "Track stock for 50 million SKUs across warehouses with an auditable movement ledger and no overselling."
+  - key: hld/item-tracker
+    title: "Lost Item Tracker Network"
+    aka: ["AirTag / Find My network","Tile"]
+    difficulty: medium
+    minutes: 40
+    tags: [ingestion, high-write, ttl, privacy]
+    summary: "Collect anonymous sightings of tracker tags from a billion phones and let owners locate their items."
+  - key: hld/job-recommendations
+    v1: true
+    title: "Personalized Recommendations (Jobs Feed)"
+    aka: ["LinkedIn Jobs You May Be Interested In","Instagram Reels ranking"]
+    difficulty: hard
+    minutes: 55
+    tags: [batch, feature-store, ranking, caching, fallbacks]
+    summary: "Serve personalised recommendations from offline candidates plus online re-ranking, degrading gracefully."
+  - key: hld/job-scheduler
+    v1: true
+    title: "Distributed Job Scheduler"
+    aka: ["cron as a service","Airflow scheduler"]
+    difficulty: medium
+    minutes: 45
+    tags: [scheduling, leader-election, queues, idempotency]
+    summary: "Run millions of scheduled jobs on time, exactly once, even when workers crash."
+  - key: hld/leaderboard
+    title: "Real-time Game Leaderboard"
+    aka: ["Game Center leaderboards"]
+    difficulty: easy
+    minutes: 25
+    tags: [sorted-sets, caching, durability]
+    summary: "Rank 50 million players by score and serve top-100 and \"players around me\" queries in real time."
+  - key: hld/like-counter
+    title: "Post Like Counter"
+    aka: ["Facebook/Instagram likes"]
+    difficulty: easy
+    minutes: 30
+    tags: [hot-keys, counters, streaming, caching]
+    summary: "Count likes on posts where a few celebrity posts receive a large share of all writes and reads."
+  - key: hld/live-comments
+    title: "Live Stream Comments"
+    aka: ["Facebook Live comments","Twitch chat","YouTube live chat"]
+    difficulty: medium
+    minutes: 40
+    tags: [realtime, fan-out, pub-sub, websockets]
+    summary: "Fan out live comments to millions of concurrent viewers in under a second."
+  - key: hld/live-streaming
+    title: "Live Video Streaming"
+    aka: ["Twitch","YouTube Live"]
+    difficulty: hard
+    minutes: 55
+    tags: [media, transcoding, cdn, low-latency, bandwidth]
+    summary: "Ingest thousands of live broadcasts, transcode in real time and deliver to half a million viewers."
+  - key: hld/llm-serving
+    v1: true
+    title: "LLM Inference Serving"
+    aka: ["Claude API","OpenAI API","GPU inference platform"]
+    difficulty: hard
+    minutes: 60
+    tags: [gpu, queues, streaming, rate-limiting, metering]
+    summary: "Serve large-model completions on scarce GPUs with fair rate limits, streaming tokens and usage billing."
+  - key: hld/log-aggregation
+    title: "Centralized Logging"
+    aka: ["ELK stack","Splunk","CloudWatch Logs"]
+    difficulty: medium
+    minutes: 45
+    tags: [ingestion, streaming, search, retention-tiers]
+    summary: "Collect two gigabytes of logs per second from every service, make the last week searchable, archive the rest."
+  - key: hld/maps-navigation
+    v1: true
+    title: "Maps and Navigation"
+    aka: ["Google Maps","Apple Maps","Waze"]
+    difficulty: hard
+    minutes: 60
+    tags: [cdn, graph, geo, streaming, search]
+    summary: "Serve map tiles to millions, compute traffic-aware routes and turn GPS probes into live traffic."
+  - key: hld/metrics-platform
+    v1: true
+    title: "Metrics and Alerting Platform"
+    aka: ["Datadog","Prometheus at scale"]
+    difficulty: medium
+    minutes: 45
+    tags: [time-series, ingestion, downsampling, scheduling, alerting]
+    summary: "Ingest five million data points per second, keep them queryable, and evaluate alert rules every minute."
+  - key: hld/multiplayer-game
+    title: "Real-time Multiplayer Game Backend"
+    aka: ["Fortnite","PUBG","Clash Royale backends"]
+    difficulty: hard
+    minutes: 55
+    tags: [matchmaking, stateful-servers, realtime, sticky-routing]
+    summary: "Matchmake players by skill and run authoritative game sessions that sync state 20 times a second."
+  - key: hld/music-streaming
+    title: "Music Streaming Service"
+    aka: ["Apple Music","Spotify"]
+    difficulty: medium
+    minutes: 45
+    tags: [cdn, search, object-storage, playlists, events]
+    summary: "Stream tracks from a 100-million-song catalog, search it, and keep users' playlists and listening history."
+  - key: hld/nearby-places
+    title: "Nearby Places Search"
+    aka: ["Yelp","Google Places"]
+    difficulty: medium
+    minutes: 40
+    tags: [geo, search, caching, cdc]
+    summary: "Find businesses within a radius of the user and show their details and reviews."
+  - key: hld/news-feed
+    v1: true
+    title: "Social Media News Feed"
+    aka: ["Twitter home timeline","Facebook News Feed"]
+    difficulty: medium
+    minutes: 45
+    tags: [fan-out, caching, timelines, wide-column]
+    summary: "Build home timelines from the accounts people follow, at 300k feed reads per second."
+  - key: hld/notifications
+    v1: true
+    title: "Multi-channel Notification Service"
+    aka: ["iOS push notifications","Amazon SNS"]
+    difficulty: medium
+    minutes: 45
+    tags: [queues, retries, external-providers, idempotency]
+    summary: "Fan out notifications from internal services to push and email providers reliably, without duplicates."
+  - key: hld/online-auction
+    title: "Online Auction"
+    aka: ["eBay auctions"]
+    difficulty: medium
+    minutes: 45
+    tags: [consistency, hot-keys, realtime, scheduling]
+    summary: "Accept bids with strict ordering, broadcast price changes live and close auctions exactly on time."
+  - key: hld/online-judge
+    title: "Online Code Judge"
+    aka: ["LeetCode","Codeforces","HackerRank"]
+    difficulty: hard
+    minutes: 50
+    tags: [queues, sandboxed-workers, spikes, realtime, cdn]
+    summary: "Run untrusted code submissions in sandboxes, survive contest-start spikes and stream verdicts back."
+  - key: hld/parking-payment
+    title: "Parking Garage Payment System"
+    aka: ["ParkMobile"]
+    difficulty: easy
+    minutes: 30
+    tags: [payments, consistency, idempotency, external-dependency]
+    summary: "Issue tickets at garage gates and let drivers pay by app, exactly once, with no lost sessions."
+  - key: hld/pastebin
+    title: "Paste Sharing Service"
+    aka: ["Pastebin","GitHub Gist"]
+    difficulty: easy
+    minutes: 30
+    tags: [object-storage, cdn, caching, expiry]
+    summary: "Store text pastes up to 10 MB with expiry; split metadata from content and serve reads cheaply."
+  - key: hld/payments
+    v1: true
+    title: "Payment Processing System"
+    aka: ["Stripe","PayPal","Adyen"]
+    difficulty: hard
+    minutes: 60
+    tags: [payments, idempotency, ledger, durability, webhooks]
+    summary: "Charge cards for merchants exactly once, keep a double-entry ledger with zero data loss, and deliver webhooks reliably."
+  - key: hld/people-you-may-know
+    title: "People You May Know"
+    aka: ["LinkedIn PYMK","Facebook friend suggestions"]
+    difficulty: hard
+    minutes: 50
+    tags: [graph, batch, precompute, incremental-updates]
+    summary: "Suggest new connections from friends-of-friends for a billion members, fresh after every new connection."
+  - key: hld/photo-sharing
+    v1: true
+    title: "Photo Sharing App"
+    aka: ["Instagram"]
+    difficulty: medium
+    minutes: 45
+    tags: [media, cdn, fan-out, object-storage]
+    summary: "Upload photos, fan them out to followers' feeds and serve images to millions through a CDN."
+  - key: hld/price-tracker
+    title: "Price Tracker and Alerts"
+    aka: ["CamelCamelCamel","book price aggregator","Google Shopping price alerts"]
+    difficulty: medium
+    minutes: 40
+    tags: [crawling, scheduling, time-series, notifications]
+    summary: "Poll retailer prices for 100 million products, keep price history and alert watchers on drops."
+  - key: hld/qa-forum
+    title: "Q&A Forum with Voting"
+    aka: ["Reddit","Stack Overflow","Quora"]
+    difficulty: medium
+    minutes: 40
+    tags: [caching, counters, ranking, search]
+    summary: "Serve threads to millions of readers, aggregate votes and rank the front page."
+  - key: hld/restaurant-recommendations
+    title: "Nearby Restaurant Recommendations"
+    aka: ["DoorDash home feed","Uber Eats recommendations"]
+    difficulty: medium
+    minutes: 45
+    tags: [geo, feature-store, ranking, batch]
+    summary: "Rank nearby restaurants for each user in real time using precomputed features."
+  - key: hld/ride-hailing
+    v1: true
+    title: "Ride Hailing Dispatch"
+    aka: ["Uber","Lyft"]
+    difficulty: medium
+    minutes: 50
+    tags: [geo, realtime, high-write, consistency]
+    summary: "Track a million drivers' live locations and match riders to nearby drivers in about a second."
+  - key: hld/short-video-feed
+    title: "Short Video Feed"
+    aka: ["TikTok","Instagram Reels","YouTube Shorts"]
+    difficulty: medium
+    minutes: 50
+    tags: [recommendations, cdn, batch, streaming, caching]
+    summary: "Serve an endless personalised feed of short videos, learning from every view."
+  - key: hld/stock-exchange
+    title: "Stock Exchange Order Matching"
+    aka: ["NASDAQ matching engine","Robinhood order routing"]
+    difficulty: hard
+    minutes: 60
+    tags: [ordering, sequencing, low-latency, event-sourcing, market-data]
+    summary: "Sequence and match half a million orders per second deterministically, and broadcast market data."
+  - key: hld/surge-pricing
+    title: "Dynamic (Surge) Pricing"
+    aka: ["Uber surge pricing","Lyft Prime Time"]
+    difficulty: medium
+    minutes: 40
+    tags: [streaming, windows, geo, caching]
+    summary: "Compute supply/demand multipliers per city cell every 30 seconds and quote prices instantly."
+  - key: hld/team-chat
+    title: "Team Chat with Channels and Search"
+    aka: ["Slack","Microsoft Teams"]
+    difficulty: medium
+    minutes: 45
+    tags: [realtime, pub-sub, search, cdc, ordering]
+    summary: "Channel-based workplace chat with live delivery, ordered history and full-text search."
+  - key: hld/ticketing
+    title: "Event Ticketing Flash Sale"
+    aka: ["Ticketmaster"]
+    difficulty: medium
+    minutes: 50
+    tags: [spikes, hot-keys, queues, consistency, waiting-room]
+    summary: "Sell 100,000 seats for a mega-concert in minutes while 10× normal traffic hammers one event."
+  - key: hld/trending-hashtags
+    title: "Trending Hashtags (Top-K)"
+    aka: ["Twitter trends","real-time hashtag monitoring"]
+    difficulty: medium
+    minutes: 40
+    tags: [streaming, top-k, sliding-windows, caching]
+    summary: "Compute the top hashtags over sliding windows from half a million posts per second."
+  - key: hld/uptime-monitor
+    title: "Uptime Monitor"
+    aka: ["Pingdom","UptimeRobot"]
+    difficulty: easy
+    minutes: 30
+    tags: [scheduling, leader-election, time-series, external-calls]
+    summary: "Probe ten million customer endpoints every 30 seconds and store the results for dashboards."
+  - key: hld/video-conferencing
+    title: "Video Conferencing"
+    aka: ["Zoom","Google Meet","Microsoft Teams"]
+    difficulty: hard
+    minutes: 55
+    tags: [realtime, media-relays, signaling, regional-placement]
+    summary: "Signal meeting joins and relay media between participants with sub-150 ms latency at large scale."
+  - key: hld/video-streaming
+    v1: true
+    title: "Video Upload and Streaming"
+    aka: ["YouTube","Netflix"]
+    difficulty: medium
+    minutes: 45
+    tags: [media, transcoding, cdn, object-storage, bandwidth]
+    summary: "Accept video uploads, transcode them in the background and stream segments to viewers through a CDN."
+  - key: hld/web-analytics
+    title: "Web Analytics (Page View Counter)"
+    aka: ["Google Analytics","Plausible"]
+    difficulty: easy
+    minutes: 30
+    tags: [ingestion, streaming, time-series, aggregation]
+    summary: "Ingest page-view beacons from millions of websites and serve per-site traffic dashboards."
+  - key: hld/web-crawler
+    title: "Web Crawler"
+    difficulty: medium
+    minutes: 45
+    tags: [queues, politeness, dedupe, object-storage, batch]
+    summary: "Crawl billions of pages politely, deduplicate URLs and store page contents for indexing."
+  - key: hld/web-search
+    title: "Web Search Engine"
+    aka: ["Google Search","Bing"]
+    difficulty: hard
+    minutes: 60
+    tags: [search, sharding, scatter-gather, caching, batch-indexing]
+    summary: "Answer 100,000 queries per second over billions of documents in a few hundred milliseconds."
+
+  # ── LLD ─────────────────────────────────────────────────────────────────
+  - key: lld/atm
+    title: "ATM"
+    difficulty: medium
+    minutes: 40
+    tags: [state, chain-of-responsibility]
+    summary: "Card, PIN, balance and withdrawals, dispensing cash in notes from the cassettes the machine holds."
+  - key: lld/autocomplete
+    v1: true
+    title: "Search Autocomplete (Trie)"
+    aka: ["Typeahead","Prefix tree"]
+    difficulty: medium
+    minutes: 40
+    tags: [trie, ranking]
+    summary: "Insert weighted phrases and return the top suggestions for a prefix, updating as searches happen."
+  - key: lld/car-rental
+    title: "Car Rental"
+    aka: ["Zoomcar","Hertz"]
+    difficulty: medium
+    minutes: 45
+    tags: [inventory, intervals, pricing]
+    summary: "Search cars free for a date range, reserve, pick up and return, with pricing rules."
+  - key: lld/chat-room
+    title: "Chat Room Manager"
+    aka: ["Group chat"]
+    difficulty: medium
+    minutes: 40
+    tags: [observer, concurrency]
+    summary: "Rooms, members and message history, delivering new messages to the members who are online."
+  - key: lld/chess
+    v1: true
+    title: "Chess"
+    difficulty: hard
+    minutes: 60
+    tags: [polymorphism, rules, game-state]
+    summary: "Pieces, legal moves, check and checkmate for a two-player game, with special moves as follow-ups."
+  - key: lld/coffee-machine
+    title: "Coffee Machine"
+    difficulty: easy
+    minutes: 35
+    tags: [state, inventory]
+    summary: "Brew drinks from recipes, track ingredient stock and refuse drinks that cannot be made."
+  - key: lld/delivery-cost-tracker
+    title: "Delivery Cost Tracker"
+    aka: ["Driver payouts"]
+    difficulty: medium
+    minutes: 40
+    tags: [time, aggregation]
+    summary: "Record drivers and deliveries, total what is owed and what is unpaid, with rates that change over time."
+  - key: lld/elevator
+    v1: true
+    title: "Elevator System"
+    aka: ["Lift management"]
+    difficulty: hard
+    minutes: 60
+    tags: [state, scheduling, strategy]
+    summary: "Move several lifts step by step and choose which lift answers each call."
+  - key: lld/expense-rules
+    title: "Expense Rules Engine"
+    aka: ["Corporate card policy"]
+    difficulty: medium
+    minutes: 45
+    tags: [specification, rules]
+    summary: "Check expenses against configurable policy rules and report the violations per trip."
+  - key: lld/file-system
+    v1: true
+    title: "In-memory File System"
+    aka: ["Unix file system","File manager"]
+    difficulty: medium
+    minutes: 45
+    tags: [composite, trees]
+    summary: "mkdir, ls, write and read over a path tree, then sizes, moves and permissions."
+  - key: lld/food-ordering
+    v1: true
+    title: "Food Ordering System"
+    aka: ["Zomato","Swiggy","FoodKart"]
+    difficulty: medium
+    minutes: 45
+    tags: [strategy, state]
+    summary: "Restaurants with menus and capacity, orders routed by a pluggable selection strategy, and order status."
+  - key: lld/hashmap
+    v1: true
+    title: "HashMap"
+    aka: ["Hash table"]
+    difficulty: medium
+    minutes: 40
+    tags: [data-structures, hashing, concurrency]
+    summary: "put, get and remove with collision handling and resizing, then make it safe for many threads."
+  - key: lld/hit-counter
+    v1: true
+    title: "Hit Counter"
+    difficulty: easy
+    minutes: 30
+    tags: [time-windows, concurrency]
+    summary: "Count hits in the last five minutes per page, then make it safe for many threads."
+  - key: lld/hotel-management
+    title: "Hotel Management"
+    aka: ["Hotel booking"]
+    difficulty: medium
+    minutes: 45
+    tags: [inventory, intervals]
+    summary: "Room types, bookings over date ranges, check-in and check-out, and the bill."
+  - key: lld/json-parser
+    title: "JSON Parser"
+    difficulty: medium
+    minutes: 45
+    tags: [parsing, recursion, composite]
+    summary: "Parse JSON text into a typed tree and print it back, with clear error messages."
+  - key: lld/kv-store
+    title: "Key-Value Store with Transactions"
+    aka: ["In-memory database","Redis-like store"]
+    difficulty: medium
+    minutes: 45
+    tags: [transactions, data-structures]
+    summary: "get, set and delete, then nested begin, commit and rollback, then expiring keys."
+  - key: lld/leaderboard
+    title: "Leaderboard"
+    difficulty: easy
+    minutes: 30
+    tags: [data-structures, ordering]
+    summary: "Add scores, list the top K and look up a player's rank as scores change."
+  - key: lld/library-management
+    title: "Library Management"
+    difficulty: easy
+    minutes: 40
+    tags: [crud, rules]
+    summary: "Members borrow and return copies of books, with holds, borrowing limits and late fines."
+  - key: lld/locker
+    title: "Package Locker"
+    aka: ["Amazon Locker"]
+    difficulty: medium
+    minutes: 40
+    tags: [strategy, codes]
+    summary: "Put packages in lockers that fit, issue pickup codes and return packages nobody collects."
+  - key: lld/logger
+    v1: true
+    title: "Logging Framework"
+    aka: ["Log4j-like logger"]
+    difficulty: easy
+    minutes: 35
+    tags: [chain-of-responsibility, strategy]
+    summary: "Log levels, several appenders and formats, configured per logger."
+  - key: lld/lru-cache
+    v1: true
+    title: "LRU / LFU Cache"
+    aka: ["In-memory cache","Cache manager"]
+    difficulty: medium
+    minutes: 45
+    tags: [data-structures, eviction, concurrency]
+    summary: "A fixed-size cache with O(1) get and put, LRU eviction first, then LFU and expiry."
+  - key: lld/meeting-scheduler
+    v1: true
+    title: "Meeting Room Scheduler"
+    aka: ["Calendar","Room booking"]
+    difficulty: medium
+    minutes: 40
+    tags: [intervals, concurrency]
+    summary: "Book rooms for time ranges without overlaps, list bookings and find a free room."
+  - key: lld/movie-booking
+    v1: true
+    title: "Movie Ticket Booking"
+    aka: ["BookMyShow"]
+    difficulty: medium
+    minutes: 45
+    tags: [concurrency, locking, inventory]
+    summary: "Browse shows, hold seats for a few minutes and confirm bookings without selling a seat twice."
+  - key: lld/music-player
+    title: "Music Player"
+    aka: ["Spotify"]
+    difficulty: medium
+    minutes: 45
+    tags: [strategy, iterator]
+    summary: "Library, playlists and a play queue with shuffle and repeat modes."
+  - key: lld/notification-service
+    title: "Notification Service"
+    difficulty: medium
+    minutes: 40
+    tags: [observer, strategy, retries]
+    summary: "Send email, SMS and push notifications from templates, honouring user preferences, with retries."
+  - key: lld/order-matching
+    title: "Stock Exchange Order Book"
+    aka: ["Order matching engine","Stock trading platform"]
+    difficulty: hard
+    minutes: 60
+    tags: [data-structures, ordering]
+    summary: "Match buy and sell limit orders by price then time, with partial fills and cancels."
+  - key: lld/pub-sub
+    v1: true
+    title: "Pub/Sub Message Queue"
+    aka: ["In-memory Kafka","Message broker"]
+    difficulty: medium
+    minutes: 45
+    tags: [observer, concurrency, queues]
+    summary: "Topics, publishers and consumer groups with offsets, retries and parallel delivery."
+  - key: lld/rate-limiter
+    v1: true
+    title: "Rate Limiter"
+    aka: ["API throttler"]
+    difficulty: medium
+    minutes: 45
+    tags: [strategy, concurrency, time]
+    summary: "Allow or reject requests per client with token-bucket and sliding-window policies behind one interface."
+  - key: lld/restaurant-management
+    title: "Restaurant Management"
+    aka: ["Table booking and kitchen orders"]
+    difficulty: medium
+    minutes: 45
+    tags: [state, inventory]
+    summary: "Tables, reservations, orders sent to the kitchen and the bill."
+  - key: lld/shopping-cart
+    title: "Online Shopping Cart"
+    aka: ["Amazon cart"]
+    difficulty: medium
+    minutes: 45
+    tags: [strategy, pricing]
+    summary: "A cart with items, coupons and discount rules, then checkout against stock."
+  - key: lld/snake-game
+    title: "Snake Game"
+    difficulty: easy
+    minutes: 30
+    tags: [data-structures, game-state]
+    summary: "Move a growing snake on a grid, eat food, keep score and detect collisions."
+  - key: lld/snake-ladder
+    v1: true
+    title: "Snake and Ladder"
+    difficulty: easy
+    minutes: 30
+    tags: [game-state, strategy]
+    summary: "A board of snakes and ladders, any number of players and pluggable dice."
+  - key: lld/splitwise
+    v1: true
+    title: "Expense Sharing"
+    aka: ["Splitwise"]
+    difficulty: medium
+    minutes: 45
+    tags: [strategy, ledger]
+    summary: "Split expenses equally, exactly or by percentage, show balances and settle up in few payments."
+  - key: lld/spreadsheet
+    title: "Spreadsheet"
+    aka: ["Excel"]
+    difficulty: hard
+    minutes: 60
+    tags: [graphs, parsing]
+    summary: "Cells holding values and formulas, recalculated when what they depend on changes, with cycle detection."
+  - key: lld/task-management
+    title: "Task Management"
+    aka: ["Jira","Trello"]
+    difficulty: medium
+    minutes: 45
+    tags: [state, observer]
+    summary: "Projects and tasks with assignees, and a workflow that limits which status changes are allowed."
+  - key: lld/task-scheduler
+    v1: true
+    title: "Task Scheduler"
+    aka: ["Job scheduler","cron"]
+    difficulty: medium
+    minutes: 45
+    tags: [concurrency, priority-queue]
+    summary: "Run one-off and recurring tasks on time on a worker pool, with cancellation."
+  - key: lld/text-editor
+    v1: true
+    title: "Text Editor with Undo/Redo"
+    difficulty: medium
+    minutes: 45
+    tags: [command, data-structures]
+    summary: "Insert, delete, move the cursor and select text, with undo and redo."
+  - key: lld/tic-tac-toe
+    v1: true
+    title: "Tic-Tac-Toe"
+    difficulty: easy
+    minutes: 30
+    tags: [game-state, extensibility]
+    summary: "An N×N board for any number of players, detecting the winner in O(1) per move."
+  - key: lld/train-platform
+    title: "Train Platform Management"
+    difficulty: medium
+    minutes: 40
+    tags: [scheduling, intervals]
+    summary: "Assign arriving trains to free platforms and say which train is at a platform at a given time."
+  - key: lld/unix-find
+    title: "Unix find"
+    aka: ["File search with filters"]
+    difficulty: medium
+    minutes: 40
+    tags: [specification, composite]
+    summary: "Search a file tree by name, size and type, then combine filters with AND, OR and NOT."
+  - key: lld/url-shortener
+    title: "URL Shortener"
+    aka: ["TinyURL"]
+    difficulty: easy
+    minutes: 30
+    tags: [hashing, id-generation]
+    summary: "Create short codes for URLs with custom aliases, expiry and click counts."
+  - key: lld/vending-machine
+    v1: true
+    title: "Vending Machine"
+    difficulty: easy
+    minutes: 40
+    tags: [state]
+    summary: "Pick a product, pay with coins and notes, get change, and handle sold-out items and refunds."

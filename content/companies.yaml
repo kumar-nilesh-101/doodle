@@ -3,7 +3,11 @@
 # Companies do not publish their interview questions. Every entry below comes from candidate reports aggregated
 # by prep sites, forums or Glassdoor. "candidate-reports" = the source collects reports from candidates;
 # "prep-site" = a prep site's list whose provenance is not shown (lower confidence).
-# Problems are `<round>/<id>`. Tags for problems not written yet are kept and listed in docs/catalog.md.
+# Problems are `<round>/<id>`: a written problem, or one listed in backlog.yaml. docs/catalog.md (npm run catalog)
+# ranks them all and lists each company's problems.
+#
+# HLD tags were carried over from diagrammatic. LLD tags (researched 2026-12-20) come almost entirely from prep-site
+# lists with company labels (LLD Mastery, CodeZym); only FastPrep's Rippling questions show report counts.
 
 sources:
   dg30: { title: "DesignGurus — Every System Design Question You'll Get at FAANG, Ranked by Difficulty (2026)", url: "https://designgurus.substack.com/p/30-system-design-interview-questions", kind: candidate-reports }
@@ -23,6 +27,23 @@ sources:
   edu_apple: { title: "Educative — Top system design interview questions at Apple", url: "https://www.educative.io/blog/apple-system-design-interview-questions", kind: prep-site }
   ik_apple: { title: "Interview Kickstart — Apple system design interview questions", url: "https://interviewkickstart.com/blogs/interview-questions/apple-system-design-interview-questions", kind: prep-site }
   sdh_apple: { title: "System Design Handbook — Apple system design interview", url: "https://www.systemdesignhandbook.com/guides/apple-system-design-interview/", kind: prep-site }
+  # ── LLD ──
+  lldm_google: { title: "LLD Mastery — Google LLD problems", url: "https://www.lowleveldesignmastery.com/playground/company/google/", kind: prep-site }
+  lldm_amazon: { title: "LLD Mastery — Amazon LLD problems", url: "https://www.lowleveldesignmastery.com/playground/company/amazon/", kind: prep-site }
+  lldm_facebook: { title: "LLD Mastery — Facebook LLD problems", url: "https://www.lowleveldesignmastery.com/playground/company/facebook/", kind: prep-site }
+  lldm_meta: { title: "LLD Mastery — Meta LLD problems", url: "https://www.lowleveldesignmastery.com/playground/company/meta/", kind: prep-site }
+  lldm_apple: { title: "LLD Mastery — Apple LLD problems", url: "https://www.lowleveldesignmastery.com/playground/company/apple/", kind: prep-site }
+  lldm_netflix: { title: "LLD Mastery — Netflix LLD problems", url: "https://www.lowleveldesignmastery.com/playground/company/netflix/", kind: prep-site }
+  lldm_microsoft: { title: "LLD Mastery — Microsoft LLD problems", url: "https://www.lowleveldesignmastery.com/playground/company/microsoft/", kind: prep-site }
+  lldm_uber: { title: "LLD Mastery — Uber LLD problems", url: "https://www.lowleveldesignmastery.com/playground/company/uber/", kind: prep-site }
+  lldm_flipkart: { title: "LLD Mastery — Flipkart LLD problems", url: "https://www.lowleveldesignmastery.com/playground/company/flipkart/", kind: prep-site }
+  lldm_atlassian: { title: "LLD Mastery — Atlassian LLD problems", url: "https://www.lowleveldesignmastery.com/playground/company/atlassian/", kind: prep-site }
+  lldm_swiggy: { title: "LLD Mastery — Swiggy LLD problems", url: "https://www.lowleveldesignmastery.com/playground/company/swiggy/", kind: prep-site }
+  lldm_mc: { title: "LLD Mastery — Machine coding round guide (problems with the companies that ask them)", url: "https://www.lowleveldesignmastery.com/blog/machine-coding-round/", kind: prep-site }
+  codezym: { title: "CodeZym — Top LLD round questions asked in 2026, with company tags from posted interview experiences", url: "https://github.com/prsnt558908/codezym-low-level-design-solutions", kind: prep-site }
+  codezym_home: { title: "CodeZym — LLD questions with \"Asked in companies\" tags", url: "https://codezym.com/", kind: prep-site }
+  fastprep_rippling: { title: "FastPrep — Rippling interview questions (report counts and dates)", url: "https://www.fastprep.io/rippling-interview", kind: candidate-reports }
+  techinterview_rippling: { title: "techinterview.org — What Rippling's engineering interviews actually test", url: "https://www.techinterview.org/post/3233476807/rippling-engineering-interview/", kind: prep-site }
 
 companies:
   - id: google
@@ -43,6 +64,27 @@ companies:
       - { problem: hld/email-service, reported_as: "Design Gmail server infrastructure", source: igo_google }
       - { problem: hld/calendar, reported_as: "Design Google Calendar", source: dg_companies }
       - { problem: hld/web-search, reported_as: "Search infrastructure questions", source: trueinterview }
+      - { problem: lld/file-system, reported_as: "Design a File System", source: lldm_google }
+      - { problem: lld/elevator, reported_as: "Design an Elevator System", source: lldm_google }
+      - { problem: lld/parking-lot, reported_as: "Design a Parking Lot System", source: lldm_google }
+      - { problem: lld/coffee-machine, reported_as: "Design a Coffee Machine", source: lldm_google }
+      - { problem: lld/json-parser, reported_as: "Design a JSON Parser", source: lldm_google }
+      - { problem: lld/movie-booking, reported_as: "Design a Movie Ticket Booking System", source: lldm_google }
+      - { problem: lld/autocomplete, reported_as: "Design a Trie (Prefix Tree)", source: lldm_google }
+      - { problem: lld/vending-machine, reported_as: "Design a Vending Machine", source: lldm_google }
+      - { problem: lld/lru-cache, reported_as: "Design LRU Cache", source: lldm_google }
+      - { problem: lld/logger, reported_as: "Designing a Logging Framework", source: lldm_google }
+      - { problem: lld/task-management, reported_as: "Designing a Task Management System", source: lldm_google }
+      - { problem: lld/tic-tac-toe, reported_as: "Designing a Tic Tac Toe Game", source: lldm_google }
+      - { problem: lld/meeting-scheduler, reported_as: "Design a Meeting Room Reservation System", source: lldm_google }
+      - { problem: lld/rate-limiter, reported_as: "Design a Rate Limiter", source: lldm_google }
+      - { problem: lld/train-platform, reported_as: "Design a Train Platform Management System", source: lldm_google }
+      - { problem: lld/url-shortener, reported_as: "Design a URL Shortener Service", source: lldm_google }
+      - { problem: lld/atm, reported_as: "Design an ATM System", source: lldm_google }
+      - { problem: lld/order-matching, reported_as: "Design an Order Matching Engine", source: lldm_google }
+      - { problem: lld/task-scheduler, reported_as: "Design a Task Scheduler", source: lldm_google }
+      - { problem: lld/music-player, reported_as: "Design Music Streaming Service like Spotify", source: lldm_google }
+      - { problem: lld/snake-game, reported_as: "Snake Game With Food And Score", source: codezym }
   - id: meta
     name: Meta
     faang: true
@@ -58,6 +100,18 @@ companies:
       - { problem: hld/short-video-feed, reported_as: "Reels / short video recommendation", source: trueinterview }
       - { problem: hld/job-recommendations, reported_as: "Recommendation and ranking systems", source: trueinterview }
       - { problem: hld/llm-serving, reported_as: "Design a system that serves an LLM", source: jobright_meta }
+      - { problem: lld/chess, reported_as: "Design a Chess Game", source: lldm_facebook }
+      - { problem: lld/json-parser, reported_as: "Design a JSON Parser", source: lldm_facebook }
+      - { problem: lld/autocomplete, reported_as: "Design a Trie (Prefix Tree)", source: lldm_facebook }
+      - { problem: lld/lru-cache, reported_as: "Design LRU Cache", source: lldm_facebook }
+      - { problem: lld/rate-limiter, reported_as: "Design a Rate Limiter", source: lldm_facebook }
+      - { problem: lld/url-shortener, reported_as: "Design a URL Shortener Service", source: lldm_facebook }
+      - { problem: lld/atm, reported_as: "Design an ATM System", source: lldm_facebook }
+      - { problem: lld/chat-room, reported_as: "Design a Chat Room Manager", source: lldm_facebook }
+      - { problem: lld/task-scheduler, reported_as: "Design a Task Scheduler", source: lldm_facebook }
+      - { problem: lld/meeting-scheduler, reported_as: "Design a Meeting Room Reservation System", source: lldm_meta }
+      - { problem: lld/tic-tac-toe, reported_as: "Tic Tac Toe", source: codezym }
+      - { problem: lld/snake-game, reported_as: "Snake Game With Food And Score", source: codezym }
   - id: amazon
     name: Amazon
     faang: true
@@ -76,6 +130,38 @@ companies:
       - { problem: hld/hotel-booking, reported_as: "Design a hotel reservation system", source: dg30 }
       - { problem: hld/metrics-platform, reported_as: "Design a metrics system", source: trueinterview }
       - { problem: hld/news-feed, reported_as: "Design a news feed", source: trueinterview }
+      - { problem: lld/file-system, reported_as: "Design a File System", source: lldm_amazon }
+      - { problem: lld/elevator, reported_as: "Design an Elevator System", source: lldm_amazon }
+      - { problem: lld/parking-lot, reported_as: "Design a Parking Lot System", source: lldm_amazon }
+      - { problem: lld/chess, reported_as: "Design a Chess Game", source: lldm_amazon }
+      - { problem: lld/coffee-machine, reported_as: "Design a Coffee Machine", source: lldm_amazon }
+      - { problem: lld/hotel-management, reported_as: "Design a Hotel Management System", source: lldm_amazon }
+      - { problem: lld/library-management, reported_as: "Design a Library Management System", source: lldm_amazon }
+      - { problem: lld/movie-booking, reported_as: "Design a Movie Ticket Booking System", source: lldm_amazon }
+      - { problem: lld/restaurant-management, reported_as: "Design a Restaurant Management System", source: lldm_amazon }
+      - { problem: lld/autocomplete, reported_as: "Design a Trie (Prefix Tree)", source: lldm_amazon }
+      - { problem: lld/vending-machine, reported_as: "Design a Vending Machine", source: lldm_amazon }
+      - { problem: lld/shopping-cart, reported_as: "Design an Online Shopping Cart", source: lldm_amazon }
+      - { problem: lld/lru-cache, reported_as: "Design LRU Cache", source: lldm_amazon }
+      - { problem: lld/logger, reported_as: "Designing a Logging Framework", source: lldm_amazon }
+      - { problem: lld/tic-tac-toe, reported_as: "Designing a Tic Tac Toe Game", source: lldm_amazon }
+      - { problem: lld/hashmap, reported_as: "Design a Hash Map", source: lldm_amazon }
+      - { problem: lld/meeting-scheduler, reported_as: "Design a Meeting Room Reservation System", source: lldm_amazon }
+      - { problem: lld/rate-limiter, reported_as: "Design a Rate Limiter", source: lldm_amazon }
+      - { problem: lld/food-ordering, reported_as: "Design a Restaurant Food Ordering System like Zomato, Swiggy, DoorDash", source: lldm_amazon }
+      - { problem: lld/train-platform, reported_as: "Design a Train Platform Management System", source: lldm_amazon }
+      - { problem: lld/url-shortener, reported_as: "Design a URL Shortener Service", source: lldm_amazon }
+      - { problem: lld/atm, reported_as: "Design an ATM System", source: lldm_amazon }
+      - { problem: lld/locker, reported_as: "Design Locker Management System for Warehouse Packages", source: lldm_amazon }
+      - { problem: lld/notification-service, reported_as: "Design a Notification Service", source: lldm_amazon }
+      - { problem: lld/task-scheduler, reported_as: "Design a Task Scheduler", source: lldm_amazon }
+      - { problem: lld/music-player, reported_as: "Design Music Streaming Service like Spotify", source: lldm_amazon }
+      - { problem: lld/snake-ladder, reported_as: "Design Snake and Ladder Game", source: lldm_amazon }
+      - { problem: lld/splitwise, reported_as: "Splitwise", source: codezym }
+      - { problem: lld/text-editor, reported_as: "Text Editor", source: codezym }
+      - { problem: lld/hit-counter, reported_as: "Hit Counter", source: codezym }
+      - { problem: lld/unix-find, reported_as: "Unix find (with boolean predicates as a follow-up)", source: codezym_home }
+      - { problem: lld/order-matching, reported_as: "Stock Trading Platform", source: codezym_home }
   - id: apple
     name: Apple
     faang: true
@@ -87,6 +173,15 @@ companies:
       - { problem: hld/app-store, reported_as: "Design the App Store", source: edu_apple }
       - { problem: hld/notifications, reported_as: "Design push notification delivery for iOS", source: ik_apple }
       - { problem: hld/file-sync, reported_as: "iCloud sync architecture", source: sdh_apple }
+      - { problem: lld/file-system, reported_as: "Design a File System", source: lldm_apple }
+      - { problem: lld/vending-machine, reported_as: "Design a Vending Machine", source: lldm_apple }
+      - { problem: lld/logger, reported_as: "Designing a Logging Framework", source: lldm_apple }
+      - { problem: lld/hashmap, reported_as: "Design a Hash Map", source: lldm_apple }
+      - { problem: lld/music-player, reported_as: "Design Music Streaming Service like Spotify", source: lldm_apple }
+      - { problem: lld/tic-tac-toe, reported_as: "Tic Tac Toe", source: codezym }
+      - { problem: lld/autocomplete, reported_as: "Google-like Search Autocomplete", source: codezym }
+      - { problem: lld/lru-cache, reported_as: "In-Memory Cache / LRU / LFU", source: codezym }
+      - { problem: lld/hit-counter, reported_as: "Hit Counter", source: codezym }
   - id: netflix
     name: Netflix
     faang: true
@@ -95,6 +190,7 @@ companies:
       - { problem: hld/autocomplete, reported_as: "Design search autocomplete", source: dg30 }
       - { problem: hld/chat, reported_as: "Design Facebook Messenger", source: prepfully_netflix }
       - { problem: hld/video-streaming, reported_as: "Design a video streaming architecture", source: ik_netflix }
+      - { problem: lld/lru-cache, reported_as: "Design LRU Cache", source: lldm_netflix }
   - id: microsoft
     name: Microsoft
     faang: false
@@ -103,6 +199,32 @@ companies:
       - { problem: hld/file-sync, reported_as: "Design Google Drive / Dropbox", source: dg30 }
       - { problem: hld/hotel-booking, reported_as: "Design a hotel booking system", source: trueinterview }
       - { problem: hld/url-shortener, reported_as: "Design TinyURL", source: trueinterview }
+      - { problem: lld/file-system, reported_as: "Design a File System", source: lldm_microsoft }
+      - { problem: lld/elevator, reported_as: "Design an Elevator System", source: lldm_microsoft }
+      - { problem: lld/parking-lot, reported_as: "Design a Parking Lot System", source: lldm_microsoft }
+      - { problem: lld/chess, reported_as: "Design a Chess Game", source: lldm_microsoft }
+      - { problem: lld/coffee-machine, reported_as: "Design a Coffee Machine", source: lldm_microsoft }
+      - { problem: lld/json-parser, reported_as: "Design a JSON Parser", source: lldm_microsoft }
+      - { problem: lld/library-management, reported_as: "Design a Library Management System", source: lldm_microsoft }
+      - { problem: lld/autocomplete, reported_as: "Design a Trie (Prefix Tree)", source: lldm_microsoft }
+      - { problem: lld/vending-machine, reported_as: "Design a Vending Machine", source: lldm_microsoft }
+      - { problem: lld/lru-cache, reported_as: "Design LRU Cache", source: lldm_microsoft }
+      - { problem: lld/logger, reported_as: "Designing a Logging Framework", source: lldm_microsoft }
+      - { problem: lld/task-management, reported_as: "Designing a Task Management System", source: lldm_microsoft }
+      - { problem: lld/tic-tac-toe, reported_as: "Designing a Tic Tac Toe Game", source: lldm_microsoft }
+      - { problem: lld/hashmap, reported_as: "Design a Hash Map", source: lldm_microsoft }
+      - { problem: lld/meeting-scheduler, reported_as: "Design a Meeting Room Reservation System", source: lldm_microsoft }
+      - { problem: lld/train-platform, reported_as: "Design a Train Platform Management System", source: lldm_microsoft }
+      - { problem: lld/url-shortener, reported_as: "Design a URL Shortener Service", source: lldm_microsoft }
+      - { problem: lld/chat-room, reported_as: "Design a Chat Room Manager", source: lldm_microsoft }
+      - { problem: lld/task-scheduler, reported_as: "Design a Task Scheduler", source: lldm_microsoft }
+      - { problem: lld/snake-ladder, reported_as: "Design Snake and Ladder Game", source: lldm_microsoft }
+      - { problem: lld/rate-limiter, reported_as: "Rate Limiter", source: codezym }
+      - { problem: lld/movie-booking, reported_as: "Movie Ticket Booking like BookMyShow", source: codezym }
+      - { problem: lld/leaderboard, reported_as: "Leaderboard", source: codezym }
+      - { problem: lld/text-editor, reported_as: "Text Editor", source: codezym }
+      - { problem: lld/hit-counter, reported_as: "Hit Counter", source: codezym }
+      - { problem: lld/spreadsheet, reported_as: "Excel-like spreadsheet", source: codezym_home }
   - id: uber
     name: Uber
     questions:
@@ -113,6 +235,26 @@ companies:
       - { problem: hld/surge-pricing, reported_as: "Design dynamic pricing for ride-hailing", source: dg_companies }
       - { problem: hld/restaurant-recommendations, reported_as: "Design a nearby restaurant recommendation system", source: trueinterview }
       - { problem: hld/ab-testing, reported_as: "Design a pricing-model experiment / switchback", source: trueinterview }
+      - { problem: lld/elevator, reported_as: "Design an Elevator System", source: lldm_uber }
+      - { problem: lld/parking-lot, reported_as: "Design a Parking Lot System", source: lldm_uber }
+      - { problem: lld/restaurant-management, reported_as: "Design a Restaurant Management System", source: lldm_uber }
+      - { problem: lld/car-rental, reported_as: "Design a Car Rental System", source: lldm_uber }
+      - { problem: lld/chat-room, reported_as: "Design a Chat Room Manager", source: lldm_uber }
+      - { problem: lld/notification-service, reported_as: "Design a Notification Service", source: lldm_uber }
+      - { problem: lld/task-scheduler, reported_as: "Design a Task Scheduler", source: lldm_uber }
+      - { problem: lld/lru-cache, reported_as: "In-Memory Cache / LRU / LFU", source: codezym }
+      - { problem: lld/rate-limiter, reported_as: "Rate Limiter", source: codezym }
+      - { problem: lld/movie-booking, reported_as: "Movie Ticket Booking like BookMyShow", source: codezym }
+      - { problem: lld/pub-sub, reported_as: "Publish Subscribe / Messaging Queue", source: codezym }
+      - { problem: lld/hashmap, reported_as: "HashMap", source: codezym }
+      - { problem: lld/meeting-scheduler, reported_as: "Meeting Scheduler / Calendar", source: codezym }
+      - { problem: lld/food-ordering, reported_as: "Food Delivery like Zomato / Uber Eats", source: codezym }
+      - { problem: lld/file-system, reported_as: "File System", source: codezym }
+      - { problem: lld/leaderboard, reported_as: "Leaderboard", source: codezym }
+      - { problem: lld/text-editor, reported_as: "Text Editor", source: codezym }
+      - { problem: lld/tic-tac-toe, reported_as: "Tic Tac Toe", source: codezym }
+      - { problem: lld/snake-game, reported_as: "Snake Game With Food And Score", source: codezym }
+      - { problem: lld/splitwise, reported_as: "Splitwise", source: codezym_home }
   - id: airbnb
     name: Airbnb
     questions:
@@ -120,11 +262,13 @@ companies:
       - { problem: hld/notifications, reported_as: "Design a notification system", source: dg30 }
       - { problem: hld/ab-testing, reported_as: "Design an A/B testing platform", source: trueinterview }
       - { problem: hld/team-chat, reported_as: "Design a Slack-like chat system", source: trueinterview }
+      - { problem: lld/file-system, reported_as: "File System", source: codezym }
   - id: stripe
     name: Stripe
     questions:
       - { problem: hld/rate-limiter, reported_as: "Build a custom rate limiter", source: exp_stripe }
       - { problem: hld/payments, reported_as: "Design a payment system", source: dg30 }
+      - { problem: lld/rate-limiter, reported_as: "Rate Limiter", source: lldm_mc }
   - id: linkedin
     name: LinkedIn
     questions:
@@ -133,12 +277,15 @@ companies:
       - { problem: hld/calendar, reported_as: "Design Google Calendar", source: dg_companies }
       - { problem: hld/job-recommendations, reported_as: "Design a job recommendation system", source: dg_companies }
       - { problem: hld/chat, reported_as: "Design a scalable messaging system for InMail", source: dg_companies }
+      - { problem: lld/notification-service, reported_as: "Notification Service", source: lldm_mc }
+      - { problem: lld/lru-cache, reported_as: "In-Memory Cache / LRU / LFU", source: codezym }
   - id: pinterest
     name: Pinterest
     questions:
       - { problem: hld/rate-limiter, reported_as: "Design a rate limiter", source: dg30 }
       - { problem: hld/notifications, reported_as: "Design a notification system", source: dg30 }
       - { problem: hld/inventory-management, reported_as: "Design an inventory management system", source: trueinterview }
+      - { problem: lld/lru-cache, reported_as: "In-Memory Cache / LRU / LFU", source: codezym }
   - id: doordash
     name: DoorDash
     questions:
@@ -146,10 +293,14 @@ companies:
       - { problem: hld/metrics-platform, reported_as: "Design a metrics system", source: trueinterview }
       - { problem: hld/notifications, reported_as: "Design an alert notification system", source: trueinterview }
       - { problem: hld/job-scheduler, reported_as: "Design a job scheduler", source: trueinterview }
+      - { problem: lld/food-ordering, reported_as: "Restaurant Food Ordering System", source: lldm_mc }
+      - { problem: lld/lru-cache, reported_as: "In-Memory Cache / LRU / LFU", source: codezym }
+      - { problem: lld/tic-tac-toe, reported_as: "Tic Tac Toe", source: codezym }
   - id: dropbox
     name: Dropbox
     questions:
       - { problem: hld/file-sync, reported_as: "Design Dropbox", source: dg30 }
+      - { problem: lld/lru-cache, reported_as: "In-Memory Cache / LRU / LFU", source: codezym }
   - id: openai
     name: OpenAI
     questions:
@@ -173,18 +324,46 @@ companies:
     name: ByteDance
     questions:
       - { problem: hld/payments, reported_as: "Design a payment system", source: trueinterview }
+      - { problem: lld/lru-cache, reported_as: "In-Memory Cache / LRU / LFU", source: codezym }
   - id: salesforce
     name: Salesforce
     questions:
       - { problem: hld/coffee-ordering, reported_as: "Coffee ordering system design", source: trueinterview }
+      - { problem: lld/parking-lot, reported_as: "Parking Lot", source: codezym }
+      - { problem: lld/lru-cache, reported_as: "In-Memory Cache / LRU / LFU", source: codezym }
+      - { problem: lld/rate-limiter, reported_as: "Rate Limiter", source: codezym }
+      - { problem: lld/movie-booking, reported_as: "Movie Ticket Booking like BookMyShow", source: codezym }
+      - { problem: lld/splitwise, reported_as: "Splitwise", source: codezym }
+      - { problem: lld/elevator, reported_as: "Elevator Management", source: codezym }
+      - { problem: lld/hashmap, reported_as: "HashMap", source: codezym }
+      - { problem: lld/chess, reported_as: "Game of Chess", source: codezym }
+      - { problem: lld/meeting-scheduler, reported_as: "Meeting Scheduler / Calendar", source: codezym }
+      - { problem: lld/snake-ladder, reported_as: "Snake and Ladder", source: codezym }
+      - { problem: lld/snake-game, reported_as: "Snake Game With Food And Score", source: codezym }
+      - { problem: lld/hit-counter, reported_as: "Hit Counter", source: codezym }
+      - { problem: lld/task-scheduler, reported_as: "Job Scheduler", source: codezym_home }
   - id: oracle
     name: Oracle
     questions:
       - { problem: hld/metrics-platform, reported_as: "VM health monitoring at 1M scale", source: trueinterview }
+      - { problem: lld/parking-lot, reported_as: "Parking Lot", source: codezym }
+      - { problem: lld/lru-cache, reported_as: "In-Memory Cache / LRU / LFU", source: codezym }
+      - { problem: lld/rate-limiter, reported_as: "Rate Limiter", source: codezym }
+      - { problem: lld/elevator, reported_as: "Elevator Management", source: codezym }
+      - { problem: lld/snake-ladder, reported_as: "Snake and Ladder", source: codezym }
+      - { problem: lld/hit-counter, reported_as: "Hit Counter", source: codezym }
+      - { problem: lld/vending-machine, reported_as: "Vending Machine", source: lldm_mc }
   - id: atlassian
     name: Atlassian
     questions:
       - { problem: hld/rate-limiter, reported_as: "Design a rate limiter", source: dg30 }
+      - { problem: lld/json-parser, reported_as: "Design a JSON Parser", source: lldm_atlassian }
+      - { problem: lld/task-management, reported_as: "Designing a Task Management System", source: lldm_atlassian }
+      - { problem: lld/rate-limiter, reported_as: "Rate Limiter", source: codezym }
+      - { problem: lld/hashmap, reported_as: "HashMap", source: codezym }
+      - { problem: lld/leaderboard, reported_as: "Leaderboard", source: codezym }
+      - { problem: lld/hit-counter, reported_as: "Hit Counter", source: codezym }
+      - { problem: lld/snake-game, reported_as: "Snake Game With Food And Score", source: codezym }
   - id: instacart
     name: Instacart
     questions:
@@ -201,8 +380,93 @@ companies:
     name: PayPal
     questions:
       - { problem: hld/payments, reported_as: "Design a payment system", source: dg30 }
+      - { problem: lld/parking-lot, reported_as: "Parking Lot", source: codezym }
+      - { problem: lld/lru-cache, reported_as: "In-Memory Cache / LRU / LFU", source: codezym }
+      - { problem: lld/rate-limiter, reported_as: "Rate Limiter", source: codezym }
+      - { problem: lld/movie-booking, reported_as: "Movie Ticket Booking like BookMyShow", source: codezym }
+      - { problem: lld/elevator, reported_as: "Elevator Management", source: codezym }
+      - { problem: lld/pub-sub, reported_as: "Publish Subscribe / Messaging Queue", source: codezym }
+      - { problem: lld/hashmap, reported_as: "HashMap", source: codezym }
+      - { problem: lld/text-editor, reported_as: "Text Editor", source: codezym }
   - id: capital-one
     name: Capital One
     questions:
       - { problem: hld/payments, reported_as: "Design a payment system", source: dg30 }
-
+  - id: flipkart
+    name: Flipkart
+    questions:
+      - { problem: lld/movie-booking, reported_as: "Design a Movie Ticket Booking System", source: lldm_flipkart }
+      - { problem: lld/shopping-cart, reported_as: "Design an Online Shopping Cart", source: lldm_flipkart }
+      - { problem: lld/notification-service, reported_as: "Design a Notification Service", source: lldm_flipkart }
+      - { problem: lld/snake-ladder, reported_as: "Design Snake and Ladder Game", source: lldm_flipkart }
+      - { problem: lld/parking-lot, reported_as: "Parking Lot", source: codezym }
+      - { problem: lld/splitwise, reported_as: "Splitwise", source: codezym }
+      - { problem: lld/hashmap, reported_as: "HashMap", source: codezym }
+      - { problem: lld/food-ordering, reported_as: "Food Delivery like Zomato / Uber Eats", source: codezym }
+      - { problem: lld/library-management, reported_as: "Library Management", source: codezym }
+      - { problem: lld/car-rental, reported_as: "Car Rental", source: codezym_home }
+  - id: swiggy
+    name: Swiggy
+    questions:
+      - { problem: lld/restaurant-management, reported_as: "Design a Restaurant Management System", source: lldm_swiggy }
+      - { problem: lld/food-ordering, reported_as: "Design a Restaurant Food Ordering System like Zomato, Swiggy, DoorDash", source: lldm_swiggy }
+      - { problem: lld/snake-ladder, reported_as: "Design Snake and Ladder Game", source: lldm_swiggy }
+      - { problem: lld/parking-lot, reported_as: "Parking Lot", source: codezym }
+      - { problem: lld/movie-booking, reported_as: "Movie Ticket Booking like BookMyShow", source: codezym }
+      - { problem: lld/splitwise, reported_as: "Splitwise", source: codezym }
+      - { problem: lld/hashmap, reported_as: "HashMap", source: codezym }
+      - { problem: lld/library-management, reported_as: "Library Management", source: codezym }
+  - id: rippling
+    name: Rippling
+    questions:
+      - { problem: lld/delivery-cost-tracker, reported_as: "Delivery Cost Tracker (34 reports; also with effective-dated rates, 9)", source: fastprep_rippling }
+      - { problem: lld/kv-store, reported_as: "Key-Value Store with Nested Transactions (24 reports)", source: fastprep_rippling }
+      - { problem: lld/expense-rules, reported_as: "Corporate Card Expense Rules (19 reports)", source: fastprep_rippling }
+      - { problem: lld/splitwise, reported_as: "Design a Shared Expense Splitting Service (last reported Dec 2026)", source: fastprep_rippling }
+      - { problem: lld/movie-booking, reported_as: "Design a Movie Ticket Booking System (last reported Nov 2026)", source: fastprep_rippling }
+      - { problem: lld/lru-cache, reported_as: "LFU Cache with LRU Tie-Breaking (2 reports)", source: fastprep_rippling }
+  - id: adobe
+    name: Adobe
+    questions:
+      - { problem: lld/parking-lot, reported_as: "Parking Lot System", source: lldm_mc }
+      - { problem: lld/snake-ladder, reported_as: "Snake and Ladder Game", source: lldm_mc }
+      - { problem: lld/elevator, reported_as: "Elevator System", source: lldm_mc }
+      - { problem: lld/chess, reported_as: "Chess Game", source: lldm_mc }
+      - { problem: lld/lru-cache, reported_as: "In-Memory Cache / LRU / LFU", source: codezym }
+      - { problem: lld/rate-limiter, reported_as: "Rate Limiter", source: codezym }
+      - { problem: lld/hit-counter, reported_as: "Hit Counter", source: codezym }
+  - id: walmart
+    name: Walmart
+    questions:
+      - { problem: lld/parking-lot, reported_as: "Parking Lot", source: codezym }
+      - { problem: lld/lru-cache, reported_as: "In-Memory Cache / LRU / LFU", source: codezym }
+      - { problem: lld/rate-limiter, reported_as: "Rate Limiter", source: codezym }
+      - { problem: lld/pub-sub, reported_as: "Publish Subscribe / Messaging Queue", source: codezym }
+      - { problem: lld/hashmap, reported_as: "HashMap", source: codezym }
+      - { problem: lld/food-ordering, reported_as: "Food Delivery like Zomato / Uber Eats", source: codezym }
+      - { problem: lld/library-management, reported_as: "Library Management", source: codezym }
+      - { problem: lld/shopping-cart, reported_as: "Online Shopping Cart", source: lldm_mc }
+  - id: goldman-sachs
+    name: Goldman Sachs
+    questions:
+      - { problem: lld/parking-lot, reported_as: "Parking Lot", source: codezym }
+      - { problem: lld/lru-cache, reported_as: "In-Memory Cache / LRU / LFU", source: codezym }
+      - { problem: lld/rate-limiter, reported_as: "Rate Limiter", source: codezym }
+      - { problem: lld/pub-sub, reported_as: "Publish Subscribe / Messaging Queue", source: codezym }
+      - { problem: lld/hashmap, reported_as: "HashMap", source: codezym }
+      - { problem: lld/splitwise, reported_as: "Splitwise", source: codezym }
+      - { problem: lld/snake-ladder, reported_as: "Snake and Ladder", source: codezym }
+  - id: zomato
+    name: Zomato
+    questions:
+      - { problem: lld/food-ordering, reported_as: "Restaurant Food Ordering System", source: lldm_mc }
+  - id: phonepe
+    name: PhonePe
+    questions:
+      - { problem: lld/pub-sub, reported_as: "Publish Subscribe / Messaging Queue", source: codezym }
+      - { problem: lld/hashmap, reported_as: "HashMap", source: codezym }
+  - id: razorpay
+    name: Razorpay
+    questions:
+      - { problem: lld/splitwise, reported_as: "Splitwise", source: codezym }
+      - { problem: lld/hashmap, reported_as: "HashMap", source: codezym }

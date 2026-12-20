@@ -40,6 +40,7 @@ pipeline {
                 npm ci --no-audit --no-fund
                 npm run typecheck
                 npm run content:check
+                npm run catalog -- --check
                 npx vitest run
                 npm run verify:lld
               '''
