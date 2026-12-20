@@ -113,4 +113,12 @@ Once, by hand, on the server:
    `CREATE ROLE doodle LOGIN PASSWORD '<url-safe>'; CREATE DATABASE doodle OWNER doodle;`
 2. Add to `/srv/secrets/secrets.env`: `DOODLE_DB_USER`, `DOODLE_DB_PASSWORD`, `DOODLE_DB_NAME=doodle`,
    `DOODLE_AUTH_PASSWORD`, `DOODLE_SESSION_SECRET` (32+ chars), `DOODLE_RUNNER_TOKEN`.
-3. Add a Caddy site for `doodle:8787`.
+3. Clone to `/srv/projects/doodle` and link it: `ln -s /srv/projects/doodle /srv/homelab/apps/doodle`.
+4. Caddy site `/srv/homelab/apps/caddy/sites/doodle.caddy` proxying `doodle.knilesh.dev` to
+   `doodle:8787`, then `docker exec caddy caddy reload --config /etc/caddy/Caddyfile`.
+5. Cloudflare tunnel: a published route for `doodle.knilesh.dev` → `https://localhost:443`, with
+   Origin Server Name `doodle.knilesh.dev`.
+
+To deploy by hand: `git pull` in `/srv/projects/doodle`, then
+`scripts/safe-compose doodle up -d --build`. Jenkins deploys through `scripts/ci-deploy.sh`
+once `doodle` is listed in `scripts/ci-apps.txt`.

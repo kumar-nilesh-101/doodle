@@ -1,15 +1,23 @@
-# Homelab deployment, on the shared Postgres (see docker-compose.dev.yml for local work).
+# Homelab deployment. Uses the shared Postgres instead of bundling its own
+# (see docker-compose.dev.yml for the self-contained version used locally).
 #
-#   caddy ──► doodle ──► postgres            (homelab_frontend, homelab_infra)
+#   caddy ──► doodle ──► postgres
 #             (node: API + static web)
-#                │
-#                └──► doodle-runner          (sandbox: internal, no route out)
-#                     compiles, tests and debugs LLD code
+#                 │
+#                 └──► runner (compiles, tests and debugs LLD code; sandboxed, no internet)
 #
-#   docker compose up -d --build
+#   homelab_frontend │ doodle
+#   homelab_infra    │ doodle, postgres
+#   sandbox          │ doodle, runner
 #
-# Migrations run on start. The database and role must exist first (created once by hand in
-# the shared Postgres; see README).
+# One process serves both the API and the built web app. The two homelab
+# networks already exist and are declared external; the stack creates only its
+# own internal sandbox network.
+#
+#   scripts/safe-compose doodle up -d --build
+#
+# Migrations run on start. The database and role must exist first (created
+# once by hand in the shared Postgres).
 
 name: doodle
 
@@ -32,16 +40,19 @@ services:
       RUNNER_TOKEN: ${DOODLE_RUNNER_TOKEN:?set DOODLE_RUNNER_TOKEN in /srv/secrets/secrets.env}
       TZ: ${DOODLE_TZ:-UTC}
     networks: [frontend, infra, sandbox]
+
     # Caddy reaches this over homelab_frontend; nothing is published to the host.
-    expose: ['8787']
+    expose:
+      - '8787'
+
     depends_on:
-      doodle-runner:
+      runner:
         condition: service_started
 
   # Runs code you write: it gets nothing. No network beyond the private link to doodle, no
   # secrets but its own token, a read-only filesystem and hard caps on memory, CPU and
   # processes. Debug adapters run inside it too.
-  doodle-runner:
+  runner:
     build:
       context: .
       dockerfile: apps/runner/Dockerfile
