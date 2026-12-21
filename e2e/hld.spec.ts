@@ -15,6 +15,69 @@ async function startAttempt(page: Page, mode: 'Practice' | 'Interview') {
   return page.url().split('/a/')[1];
 }
 
+test('board: components from the list, arrows from ports, names typed straight in', async ({ page }) => {
+  await startAttempt(page, 'Practice');
+  await page.getByRole('button', { name: 'Hide brief' }).click();
+  const canvas = page.locator('canvas.excalidraw__canvas.interactive');
+  await canvas.waitFor();
+  const box = (await canvas.boundingBox())!;
+  const editor = page.locator('textarea.excalidraw-wysiwyg');
+
+  // A component from the list lands in the middle with its name selected: typing renames it.
+  const list = page.getByRole('complementary', { name: 'Components' });
+  await list.getByRole('button', { name: 'Cache', exact: true }).click();
+  await expect(editor).toBeVisible();
+  await page.keyboard.type('Redis');
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+
+  // Search, then Enter, adds the best match (a log, not a service that mentions Kafka).
+  await page.getByLabel('Search components').fill('kafka');
+  await page.getByLabel('Search components').press('Enter');
+  await expect(editor).toHaveValue('Log / stream');
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+
+  // A drawn box opens its name straight away.
+  await page.getByRole('toolbar', { name: 'Drawing tools' }).getByRole('button', { name: 'Rectangle' }).click();
+  await page.mouse.move(box.x + 380, box.y + 120);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 540, box.y + 190, { steps: 6 });
+  await page.mouse.up();
+  await expect(editor).toBeVisible();
+  await page.keyboard.type('API');
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+
+  // Hovering the middle of its bottom side shows the ports; dragging from there draws an arrow
+  // that ends on the cache even though it's dropped inside it.
+  await page.mouse.move(box.x + 460, box.y + 170);
+  await page.mouse.move(box.x + 460, box.y + 190, { steps: 3 });
+  await expect(page.locator('.board-port')).toHaveCount(4);
+  await expect(page.locator('.board-port--hot')).toHaveCount(1);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 - 40, box.y + box.height / 2, { steps: 10 });
+  await page.mouse.up();
+
+  await expect
+    .poll(
+      async () => {
+        const raw = (await sql`select content from artifacts where kind = 'board'`)[0]?.content;
+        if (!raw) return '';
+        const els = (JSON.parse(raw) as { elements: { id: string; type: string; text?: string; isDeleted?: boolean; containerId?: string; startBinding?: { elementId: string }; endBinding?: { elementId: string } }[] }).elements.filter((e) => !e.isDeleted);
+        const label = (id?: string) => els.find((e) => e.type === 'text' && e.containerId === id)?.text;
+        return els.filter((e) => e.type === 'arrow').map((a) => `${label(a.startBinding?.elementId)} -> ${label(a.endBinding?.elementId)}`).join(';');
+      },
+      { timeout: 10_000 },
+    )
+    .toBe('API -> Redis');
+
+  // Clicking the already-selected box opens its name again.
+  await page.mouse.click(box.x + 400, box.y + 160);
+  await page.mouse.click(box.x + 400, box.y + 160);
+  await expect(editor).toHaveValue('API');
+});
+
 test('catalog filters by company and searches', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Problems' })).toBeVisible();
@@ -38,7 +101,7 @@ test('practice: notes and board autosave, timer pauses, finish shows the review'
   // Draw a rectangle on the board.
   const canvas = page.locator('canvas.excalidraw__canvas.interactive');
   await canvas.waitFor();
-  await page.getByTitle(/Rectangle/).click();
+  await page.getByRole('toolbar', { name: 'Drawing tools' }).getByRole('button', { name: 'Rectangle' }).click();
   const box = (await canvas.boundingBox())!;
   await page.mouse.move(box.x + 360, box.y + 260);
   await page.mouse.down();
@@ -66,7 +129,8 @@ test('practice: notes and board autosave, timer pauses, finish shows the review'
   await expect(page.getByText('Code generation', { exact: false }).first()).toBeVisible();
 
   await page.goto('/history');
-  const row = page.getByRole('row', { name: /URL Shortener/ });
+  // The finished attempt (the board test leaves another one in progress).
+  const row = page.getByRole('row', { name: /URL Shortener/ }).filter({ hasText: 'Checklist' });
   await expect(row).toContainText('Checklist 1/');
   await expect(row).toContainText('Lean hire');
 });

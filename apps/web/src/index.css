@@ -134,8 +134,202 @@ button:disabled {
   padding: 0;
 }
 
-/* Excalidraw's islands in the app's colours. */
+/* ── The board (rounds/Whiteboard.tsx): Excalidraw dressed as the mockup ──
+   The canvas is transparent; the dot grid is this element's background,
+   moved with the drawing through --dot-* (set as the board pans and zooms). */
+.board-host {
+  background-color: var(--color-board);
+  background-image: radial-gradient(circle, #2a2c32 1px, transparent 1.4px);
+  background-size: var(--dot-gap, 22px) var(--dot-gap, 22px);
+  background-position: var(--dot-x, 0) var(--dot-y, 0);
+}
 .board-host .excalidraw.theme--dark {
+  --color-primary: #f0b341;
+  --color-primary-darker: #e2a535;
+  --color-primary-darkest: #c98f24;
+  --color-primary-light: #33291a;
+  --color-primary-hover: #e2a535;
+  --color-on-primary-container: #f0b341;
+  --color-surface-primary-container: #33291a;
   --island-bg-color: #1a1b20;
-  --default-bg-color: #111216;
+  --popup-bg-color: #1a1b20;
+  --sidebar-bg-color: #15161a;
+  --input-bg-color: #111216;
+  --default-bg-color: transparent;
+  --ui-font: var(--font-sans);
+  background: transparent;
+}
+.board-host .excalidraw .Island {
+  border: 1px solid var(--color-line);
+  box-shadow: none;
+}
+/* Hints and dialog headings, which Excalidraw writes in its handwriting font. */
+.board-host .excalidraw .excalifont {
+  font-family: var(--font-sans);
+}
+/* Our toolbar replaces Excalidraw's (its keyboard shortcuts still work), and its
+   colours replace the stock quick picks; the full palette is a click away. */
+.board-host .excalidraw .App-toolbar-container,
+.board-host .excalidraw .App-toolbar-content,
+.board-host .excalidraw .default-sidebar-trigger,
+.board-host .excalidraw .help-icon,
+.board-host .excalidraw .color-picker__top-picks {
+  display: none !important;
+}
+
+.board-toolbar {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: #1a1b20;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+}
+.board-tool {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--color-fg-2);
+}
+.board-tool:hover {
+  background: var(--color-hover);
+}
+.board-tool[aria-pressed='true'] {
+  background: #33291a;
+  color: var(--color-accent);
+}
+.board-swatch {
+  width: 22px;
+  height: 22px;
+  margin: 0 2px;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 2px #1a1b20;
+  border: 2px solid transparent;
+}
+.board-swatch:hover {
+  border-color: var(--color-line);
+}
+.board-swatch[aria-pressed='true'] {
+  border-color: var(--swatch);
+}
+.board-toolbar-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--color-line);
+}
+
+/* Ports: the dots on a component's sides that arrows are pulled from. */
+.board-port {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #1a1b20;
+  border: 2px solid var(--color-accent);
+  transition: transform 80ms ease;
+}
+.board-port--hot {
+  background: var(--color-accent);
+  transform: scale(1.4);
+}
+
+/* The component library, floating on the board's right. */
+.board-palette {
+  position: absolute;
+  top: 64px;
+  right: 14px;
+  bottom: 52px;
+  z-index: 5;
+  width: 236px;
+  display: flex;
+  flex-direction: column;
+  background: #1a1b20;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  font-size: 13px;
+}
+.board-palette-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--color-muted);
+  font-size: 17px;
+  line-height: 1;
+}
+.board-palette-close:hover {
+  background: var(--color-hover);
+  color: var(--color-fg);
+}
+.board-palette-search {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--color-board);
+  border: 1px solid var(--color-line);
+  color: var(--color-fg);
+  outline: none;
+}
+.board-palette-search:focus {
+  border-color: var(--color-accent);
+}
+.board-palette-search::placeholder {
+  color: var(--color-ghost);
+}
+.board-palette-group {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.board-palette-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 7px;
+  color: var(--color-fg-2);
+  cursor: grab;
+  text-align: left;
+}
+.board-palette-item:hover {
+  background: var(--color-hover);
+  color: var(--color-fg);
+}
+
+.board-tip {
+  position: absolute;
+  bottom: 22px;
+  right: 18px;
+  z-index: 3;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--color-ghost);
+  pointer-events: none;
+  animation: board-tip-in 400ms ease;
+}
+@keyframes board-tip-in {
+  from {
+    opacity: 0;
+  }
 }
